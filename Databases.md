@@ -6,7 +6,7 @@ RAVEN versions are bundled and compatible with particular KEGG and MetaCyc relea
 |:-------------:|:------------:|:---------------:|
 |  v1.00-v1.9.0 |     58.1     |  not included   |
 |	 v1.9.1     |      80.0*   |  not included   |
-|  v2.00-alpha, |     82.0     |  not included   |
+|  v2.00-alpha  |     82.0     |  not included   |
 |  v2.00-rc.1   |     82.0     |      v21.0      |
 
 \* - pre-trained HMMs are not available to download due to incomplete information used to generate KEGG *.mat files
