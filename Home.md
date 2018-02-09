@@ -5,12 +5,6 @@ If you are using RAVEN in any scientific work, please cite: [R. Agren, et. al, â
 
 > A manuscript describing RAVEN Toolbox 2 is currently being prepared. Citation details will therefore be updated in the near future.
 
-## Documentation
-More information about downloading, installing and running RAVEN is included in [RAVEN wiki](https://github.com/SysBioChalmers/RAVEN/wiki)
-
-## Development
-Anybody is welcome to contribute to the development of RAVEN Toolbox, but please abide by our Development guidelines
-
 ## Contact Us
 Please report any technical issues and bugs [here](https://github.com/SysBioChalmers/RAVEN/issues). For other issues, please contact [Eduard Kerkhoven](https://github.com/edkerk).
 
