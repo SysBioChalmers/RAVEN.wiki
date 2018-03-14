@@ -8,16 +8,16 @@ HMM sets can be downloaded **automatically** during GEM reconstruction from KEGG
 
 | dataDir | KEGG version | Phylogeny | Identity (%) | Overlap (%) |
 |:-------:|:------------:|:---------:|:------------:|:-----------:|
-|[euk100_kegg82](http://biomet-toolbox.org/tools/downloadable/files/euk100_kegg82.zip)|82.0|eukaryota|100|90
-|[euk90_kegg82](http://biomet-toolbox.org/tools/downloadable/files/euk100_kegg82.zip)|82.0|eukaryota|90|90
-|[euk50_kegg82](http://biomet-toolbox.org/tools/downloadable/files/euk100_kegg82.zip)|82.0|eukaryota|50|90
-|[prok100_kegg82](http://biomet-toolbox.org/tools/downloadable/files/euk100_kegg82.zip)|82.0|prokaryota|100|90
-|[prok90_kegg82](http://biomet-toolbox.org/tools/downloadable/files/euk100_kegg82.zip)|82.0|prokaryota|90|90
-|[prok50_kegg82](http://biomet-toolbox.org/tools/downloadable/files/euk100_kegg82.zip)|82.0|prokaryota|50|90
+|[euk100_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/euk100_kegg82.zip)|82.0|eukaryota|100|90
+|[euk90_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/euk100_kegg82.zip)|82.0|eukaryota|90|90
+|[euk50_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/euk100_kegg82.zip)|82.0|eukaryota|50|90
+|[prok100_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/euk100_kegg82.zip)|82.0|prokaryota|100|90
+|[prok90_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/euk100_kegg82.zip)|82.0|prokaryota|90|90
+|[prok50_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/euk100_kegg82.zip)|82.0|prokaryota|50|90
 
 * **Old pipeline**: in older RAVEN versions (up to 1.9.0), HMMs were trained from KO protein sets, based on KEGG Release 58.1. Multisequence alignment was performed with ClustalW2, whereas HMMs were trained with HMMER 2.3. All the associated proteins were used in multisequence alignment and HMMs training. In addition to pre-trained HMMs, the archives also contain multisequence alignment data. The following HMM sets are available:
 
 | Dataset | KEGG version | Phylogeny |
 |:-------:|:------------:|:---------:|
-|[eukaryota](http://biomet-toolbox.org/tools/downloadable/files/euk100_kegg82.zip)|58.1|eukaryota
-|[prokaryota](http://biomet-toolbox.org/tools/downloadable/files/euk100_kegg82.zip)|58.1|eukaryota
+|[eukaryota](http://biomet-toolbox.chalmers.se/tools/downloadable/files/euk100_kegg82.zip)|58.1|eukaryota
+|[prokaryota](http://biomet-toolbox.chalmers.se/tools/downloadable/files/euk100_kegg82.zip)|58.1|eukaryota
