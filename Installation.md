@@ -45,7 +45,7 @@ addpath('[location]/libSBML-5.x.0-matlab')
 savepath
 ```
 
-where ```[location]``` is where you installed libSBML and ```5.x.0``` is your libSBML version (5.15.0 or higher).
+where ```[location]``` is where you installed libSBML and ```5.x.0``` is your libSBML version.
 
 #### Gurobi
 1. Download from the link [above](#dependencies) and install Gurobi to your favourite location.
