@@ -5,12 +5,12 @@ Anybody is welcome to contribute to the development of RAVEN Toolbox, but please
 Each function should start with a commented section describing the function and explaining the parameters. Existing functions can clarify what style should be used. When making *any* changes to an existing function (`*.m`-file), change the date and name of developer near the bottom of this commented section.
 
 ### Urgent bugfix
-* When fixing a bug in an existing function, make a separate branch from `master` and name the branch after the function you are fixing.
+* When fixing a bug in an existing function, make a separate branch from `master` and name the branch after the function you are fixing (example: "fix/importModel".
 * Make commits to this branch while working on your bugfix. Note that bugfixes have to be backwards compatible.
 * When you are certain that your bugfix works, make a pull request to the `master` branch. Also, see [Pull request](#pull-request) below.
 
 ### New features/functions
-* For other development (not bugfixes, but for instance introducing new functions or new/updated features for existing functions): make a separate branch from `devel` and name the branch for instance after the function/feature you are fixing/developing.
+* For other development (not bugfixes, but for instance introducing new functions or new/updated features for existing functions): make a separate branch from `devel` and name the branch for instance after the function/feature you are fixing/developing. If you work on a fix, start the branch name with `fix/`, if you work on a feature, start the branch name with `feat/`. Examples: `fix/format_reactions` or `feat/new_algorithms`.
 * Make commits to this branch while developing. Aim for backwards compatibility, and try to avoid very new MATLAB functions when possible, to accommodate users with older MATLAB versions.
 * When you are happy with your new function/feature, make a pull request to the `devel` branch. Also, see [Pull request](#pull-request) below.
 
@@ -32,9 +32,9 @@ fix: optimizeProb parsing results from Gurobi
 More detailed explanation or comments can be left in the commit description.
 
 ### Pull request
-* No changes should be directly commited to the `master` or `devel` branches. Pull requests should be used.
+* No changes should be directly commited to the `master` or `devel` branches. Commits are made to side-branches, after which pull requests are made for merging with `master` or `devel`.
 * The person making the pull request and the one accepting the merge _cannot_ be the same person.
-* Typically, wait ~ 1 week before merging, to allow for other developers to inspect the pull request.
+* Typically, wait a few days before merging, to allow for other developers to inspect the pull request.
 * A merge with the master branch typically invokes a new release (see [versioning](#versioning)).
 
 ### Versioning
