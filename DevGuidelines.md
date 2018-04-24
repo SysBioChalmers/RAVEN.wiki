@@ -39,3 +39,5 @@ More detailed explanation or comments can be left in the commit description.
 
 ### Versioning
 RAVEN Toolbox follows [semantic versioning](https://semver.org/). Before accepting a PR from `devel` -> `master`, increase the version in `version.txt`. After PR is accepted, make a new release in `releases`.
+
+Ensure that the documentation is also updated (in `devel`) befor each PR to `master`. Documentation is generated using the [M2HTML](https://www.artefact.tk/software/matlab/m2html/) package, running the code `m2html('mFiles',{'core','depreciated','external','external\kegg','external\metacyc','external\hmr','hpa','INIT','installation','io','pathway','plotting','solver','struct_conversion'},'htmldir','doc')` from the RAVEN root directory (changed if needed).
