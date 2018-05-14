@@ -38,6 +38,6 @@ More detailed explanation or comments can be left in the commit description.
 * A merge with the master branch invokes a new release (see [versioning](#versioning)).
 
 ### Versioning
-RAVEN Toolbox follows [semantic versioning](https://semver.org/). Before accepting a PR from `devel` -> `master`, increase the version in `version.txt`. After PR is accepted, make a new release in `releases`.
+RAVEN Toolbox follows [semantic versioning](https://semver.org/). After each successfull PR to `master`, the `version.txt` file should be updated in a separate PR. When this PR is merged, a new [release](https://github.com/SysBioChalmers/RAVEN/releases) should be specified, with a list detailing the most significant changes since the previous release.
 
 Ensure that the documentation is also updated (in `devel`) befor each PR to `master`. Documentation is generated using the [M2HTML](https://www.artefact.tk/software/matlab/m2html/) package, running the code `m2html('mFiles',{'core','depreciated','external','external\kegg','external\metacyc','external\hmr','hpa','INIT','installation','io','pathway','plotting','solver','struct_conversion'},'htmldir','doc')` from the RAVEN root directory (changed if needed).
