@@ -42,3 +42,12 @@ m2html('mFiles',{'core','depreciated','external','external\kegg','external\metac
 ```
 
 from the RAVEN root directory (changed if needed).
+
+### Categorize releases
+* Pull requests (PRs) pushed into master should be patch releases by default.
+* Developers who push PRs to `devel` may propose target release categories (e.g. minor or patch) that can be commented and discussed by reviewers and other developers.
+* As a result of the above step, minor releases hopefully can be determined.
+* To help the process of categorizing releases, some conditions are suggested qualification for minor releases:
+    * with database updates (e.g. KEGG, MetaCyc)
+    * script reusability (i.e. with parameter changes in RAVEN functions)
+    * with binary file changes
