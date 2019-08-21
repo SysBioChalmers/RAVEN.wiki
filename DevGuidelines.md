@@ -37,7 +37,7 @@ RAVEN Toolbox follows [semantic versioning](https://semver.org/). After each suc
 
 Ensure that the documentation is also updated (in `devel`) befor each PR to `master`. Documentation is generated using the [M2HTML](https://www.artefact.tk/software/matlab/m2html/) package, running the code 
 ```matlab
-m2html('mFiles',{'core','depreciated','external','external\kegg','external\metacyc','external\hmr','hpa',...
+m2html('mFiles',{'core','external','external\kegg','external\metacyc','hpa',...
 'INIT','installation','io','pathway','plotting','solver','struct_conversion'},'htmldir','doc')
 ```
 
