@@ -53,9 +53,9 @@ from the RAVEN root directory (changed if needed).
     * with binary file changes
 
 ### Update external software
-* Once the newer version for any external software (BLAST+, CD-HIT, DIAMOND, HMMER, MAFFT, WoLFPSORT) is available, identify the newest version which is simultaneously available for macOS, Unix/Linux and Windows.
+* Once the newer version for any external software (BLAST+, CD-HIT, DIAMOND, HMMER, MAFFT, WoLFPSORT) is available, identify the newest version which is simultaneously available for macOS, Unix/Linux and Windows
 * Create a separate branch from `devel` branch and name it e.g. `fix/updateBinaries`
 * Commit the changes for each program and operating system separately, e.g. `chore: update HMMER (Win) to 3.2.1`
 * As soon as all binaries for particular program are updated through commits, update the corresponding license file, if available and place it in e.g. `software/blast+` directory.
 * Update the version number in `RAVENdir/software/version.txt` file.
-* Do some testing to ensure that the new binaries are working correctly. Upon successfull tests, create a PR to `devel` branch.
+* Do some testing to ensure that the new binaries are working correctly. Upon successful tests, create a PR to `devel` branch.
