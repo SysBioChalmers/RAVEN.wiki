@@ -1,12 +1,12 @@
 ## Pre-trained Hidden Markov Models (HMMs) for KEGG Orthology specific protein sets
 
-For _de novo_ reconstruction of a genome-scale metabolic model, the RAVEN function _getKEGGModelForOrganism_ can use KEGG Orthology specific HMMs for a homology search. Considering all RAVEN versions, two different pipelines were used to generate KO-specific HMMs:
+For _de novo_ reconstruction of a genome-scale metabolic model, the RAVEN function _getKEGGModelForOrganism_ can use KEGG Orthology specific HMMs for a homology search. Considering all RAVEN versions, two different pipelines were used to generate KEGG Orthology specific HMM sets:
 
 * **The current pipeline**:
 CD-HIT is used to obtain the non-redundant representative KEGG Orthology protein sets. This program does the protein clustering using the defined identity overlap threshold values with the longest protein in the corresponding cluster. Multi sequence alignment with MAFFT is then performed for such non-redundant protein sets. Finally, multi sequence alignments are used as input to HMMER to train the KEGG Orthology specific HMM sets. The HMM archives contain only pre-trained HMMs.
-* **The classic pipeline**: No longer used since RAVEN 1.9.1. Only relevant for KEGG Release 58.1. No protein clustering before multi sequence alignment is considered. The multi sequence alignment is performed with ClustalW2, whereas HMMs are trained with HMMER. The HMM archives contain pre-trained HMMs and multi sequence alignment data.
+* **The classic pipeline**: No longer used since RAVEN 1.9.1. Only relevant for KEGG Release 58.1. No protein clustering before the multi sequence alignment is considered. The multi sequence alignment is performed with ClustalW2, whereas HMMs are trained with HMMER. The HMM archives contain pre-trained HMMs and multi sequence alignment data.
  
-The HMM sets can be downloaded **automatically** during GEM reconstruction from KEGG (set the *dataDir* parameter in *getKEGGModelForOrganism*). Alternatively, download links are provided below. The following HMM sets are available:
+The HMM sets can be downloaded **automatically** during the model reconstruction from KEGG (set the *dataDir* parameter in *getKEGGModelForOrganism*). Alternatively, the download links are provided below. The following HMM sets are available:
 
 | KEGG Release | Dataset/dataDir | Phylogeny | Software Used | CD-HIT Identity | CD-HIT Overlap |
 |:------------:|:---------------:|:---------:|:-------------:|:---------------:|:--------------:|
