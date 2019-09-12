@@ -1,10 +1,10 @@
-## Pre-trained Hidden Markov Models (HMMs) for KEGG Orthology specific protein sets
+## Pre-trained Hidden Markov Models (HMMs) for the KEGG Orthology specific protein sets
 
-For _de novo_ reconstruction of a genome-scale metabolic model, the RAVEN function _getKEGGModelForOrganism_ can use KEGG Orthology specific HMMs for a homology search. Considering all RAVEN versions, two different pipelines were used to generate KEGG Orthology specific HMM sets:
+For the _de novo_ reconstruction of the genome-scale metabolic models from KEGG, the RAVEN function _getKEGGModelForOrganism_ can use KEGG Orthology specific HMMs for a homology search. This option does not require KEGG FTP Subscription and is recommended for the most users. Considering all RAVEN versions, the two different pipelines were used to generate the KEGG Orthology specific HMM sets:
 
 * **The current pipeline**:
-CD-HIT is used to obtain the non-redundant representative KEGG Orthology protein sets. This program does the protein clustering using the defined identity overlap threshold values with the longest protein in the corresponding cluster. Multi sequence alignment with MAFFT is then performed for such non-redundant protein sets. Finally, multi sequence alignments are used as input to HMMER to train the KEGG Orthology specific HMM sets. The HMM archives contain only pre-trained HMMs.
-* **The classic pipeline**: No longer used since RAVEN 1.9.1. Only relevant for KEGG Release 58.1. No protein clustering before the multi sequence alignment is considered. The multi sequence alignment is performed with ClustalW2, whereas HMMs are trained with HMMER. The HMM archives contain pre-trained HMMs and multi sequence alignment data.
+CD-HIT was used to obtain the non-redundant representative KEGG Orthology protein sets. This program does the protein clustering using the defined identity overlap threshold values with the longest protein in the corresponding cluster. Multi sequence alignment with MAFFT was then performed for such non-redundant protein sets. Finally, multi sequence alignments were used as input to HMMER to train the KEGG Orthology specific HMM sets. The HMM archives contain only pre-trained HMMs.
+* **The classic pipeline**: No longer used since RAVEN 1.9.1. Only relevant for KEGG Release 58.1. No protein clustering before the multi sequence alignment was considered. The multi sequence alignment was performed with ClustalW2, whereas HMMs were trained with HMMER. The HMM archives contain pre-trained HMMs and multi sequence alignment data.
  
 The HMM sets can be downloaded **automatically** during the model reconstruction from KEGG (set the *dataDir* parameter in *getKEGGModelForOrganism*). Alternatively, the download links are provided below. The following HMM sets are available:
 
@@ -18,3 +18,16 @@ The HMM sets can be downloaded **automatically** during the model reconstruction
 |     82.0     | [prok100_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/prok100_kegg82.zip)<br>[prok90_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/prok90_kegg82.zip)<br>[prok50_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/prok50_kegg82.zip) | prokaryota | cd-hit-v4.6.6<br>mafft-7.305<br>hmmer-3.1b2 | 100%<br>90%<br>50% | 90% |
 |     58.1     | [eukaryota](http://biomet-toolbox.chalmers.se/tools/downloadable/files/eukaryota.zip) | eukaryota | clustalw2<br>hmmer-2.3.2 | not applicable | not applicable |
 |     58.1     | [prokaryota](http://biomet-toolbox.chalmers.se/tools/downloadable/files/prokaryota.zip) | prokaryota | clustalw2<br>hmmer-2.3.2 | not applicable | not applicable |
+
+## Using KEGG FTP dump files in the model reconstruction from KEGG
+The users who have their own KEGG FTP Subscription can use KEGG FTP dump files as input in `getKEGGModelForOrganism`. This provides an ability to reconstruct the model from the latest KEGG version available at the time while optimizing all the parameter settings in `getKEGGModelForOrganism` for the best result. The user should therefore firstly delete all `kegg***.mat` files from `RAVENdir/external/kegg` and put the following files into the same directory:
+* `reaction`. Can be retrieved from `/kegg/ligand/reaction.tar.gz`.
+* `reaction.lst`. Can be retrieved from `/kegg/ligand/reaction.tar.gz`.
+* `reaction_mapformula.lst`. Can be retrieved from `/kegg/ligand/reaction.tar.gz`.
+* `compound`. This file should be concatenated from the two source files. The first file is `compound` and can be retrieved from `/kegg/ligand/compound.tar.gz`. The second file is `glycan` and can be retrieved from `/kegg/ligand/glycan.tar.gz`.
+* `compound.inchi`. Can be retrieved from `/kegg/ligand/compound.tar.gz`.
+* `ko`. Can be retrieved from `/kegg/genes/ko.tar.gz`.
+* `genes.pep`. This file should be concatenated from the two source files. The first file is `eukaryotes.pep` and can be retrieved from `/kegg/genes/fasta/eukaryotes.pep.gz`. The second file is `prokaryotes.pep` and can be retrieved from `/kegg/genes/fasta/prokaryotes.pep.gz`.
+* `taxonomy`. Can be retrieved from `/kegg/genes/misc/taxonomy`.
+
+Once all the files are in place, the user can immediately run `getKEGGModelForOrganism`.
