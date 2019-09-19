@@ -1,4 +1,4 @@
-# The specification of RAVEN model structure
+# The Specification of the RAVEN Model Structure
 
 In order to successfully run RAVEN functions, the model must contain the fields as shown in the table below. Mandatory fields are written in bold. Note that the RAVEN structure is different from COBRA. Use `ravenCobraWrapper` to interconvert between RAVEN and COBRA structures.
 
