@@ -18,3 +18,9 @@ The HMM sets can be downloaded **automatically** during the model reconstruction
 |     82.0     | [prok100_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/prok100_kegg82.zip)<br>[prok90_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/prok90_kegg82.zip)<br>[prok50_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/prok50_kegg82.zip) | prokaryota | cd-hit-v4.6.6<br>mafft-7.305<br>hmmer-3.1b2 | 100%<br>90%<br>50% | 90% |
 |     58.1     | [eukaryota](http://biomet-toolbox.chalmers.se/tools/downloadable/files/eukaryota.zip) | eukaryota | clustalw2<br>hmmer-2.3.2 | not applicable | not applicable |
 |     58.1     | [prokaryota](http://biomet-toolbox.chalmers.se/tools/downloadable/files/prokaryota.zip) | prokaryota | clustalw2<br>hmmer-2.3.2 | not applicable | not applicable |
+
+The model can be reconstructed by running the following command:
+```matlab
+model=getKEGGModelForOrganism('abc','inputFasta.fa','euk100_kegg91','outputDirectory',true,true,true,true,10^-50,0.8,0.3,-1,inf,1);
+```
+NOTE: Unlike in [the model reconstruction based on KEGG Organism three-four letter code](https://github.com/SysBioChalmers/RAVEN/wiki/Based-on-KEGG-Organism-Three-Four-Letter-Code#based-on-kegg-organism-three-four-letter-code), the first input parameter is only used in `model.id` and does not influence the homology search in any way, so any string can be used here.
