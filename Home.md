@@ -6,7 +6,7 @@ The RAVEN (Reconstruction, Analysis and Visualization of Metabolic Networks) Too
 For support, technical issues, bug reports _etc_., please [![Join the chat at https://gitter.im/SysBioChalmers/RAVEN](https://badges.gitter.im/SysBioChalmers/RAVEN.svg)](https://gitter.im/SysBioChalmers/RAVEN?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge). For other issues, please contact [Eduard Kerkhoven](https://github.com/edkerk).
 
 ## Cite Us
-If you are using RAVEN in any scientific work, please cite: [H. Wang, S, Marcišauskas et. al, “RAVEN 2.0: A versatile toolbox for metabolic network reconstruction and a case study on _Streptomyces coelicolor_” PLoS Comput. Biol., vol. 14, no. 10, p. 1006541, Oct. 2018.](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1006541)
+If you are using RAVEN in any scientific work, please cite: [H. Wang, S. Marcišauskas et. al, “RAVEN 2.0: A versatile toolbox for metabolic network reconstruction and a case study on _Streptomyces coelicolor_” PLoS Comput. Biol., vol. 14, no. 10, p. 1006541, Oct. 2018.](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1006541)
 
 -----
 
