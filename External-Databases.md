@@ -1,4 +1,4 @@
-## Databases
+## External Databases
 
 RAVEN versions are bundled and therefore compatible with particular KEGG and MetaCyc versions. The users having KEGG FTP Subscription and intending to build their own KEGG database can follow [this guide](https://github.com/SysBioChalmers/RAVEN/wiki/HMMs#using-kegg-ftp-dump-files-in-the-model-reconstruction-from-kegg). Several previous RAVEN versions contained The Human Metabolic Reaction (HMR) genome-scale metabolic model, which can now be found in its [separate repository](https://github.com/SysBioChalmers/Human-GEM).
 
