@@ -26,7 +26,7 @@ fix: optimizeProb parsing results from Gurobi
 ```
 More detailed explanation or comments can be left in the commit description.
 
-### Update External Software
+### External Software Update
 * Once the newer version for any external software (BLAST+, CD-HIT, DIAMOND, HMMER, MAFFT, WoLFPSORT) is available, identify the newest version which is simultaneously available for macOS, Unix/Linux and Windows
 * Create a separate branch from `devel` branch and name it e.g. `fix/updateBinaries`
 * Commit the changes for each program and operating system separately, e.g. `chore: update HMMER (Win) to 3.2.1`
@@ -34,7 +34,7 @@ More detailed explanation or comments can be left in the commit description.
 * Update the version number in `RAVENdir/software/version.txt` file.
 * Do some testing to ensure that the new binaries are working correctly. Upon successful tests, create a PR to `devel` branch.
 
-### Pull Request
+### Pull Requests
 * No changes should be directly commited to the `master` or `devel` branches. Commits are made to side-branches, after which pull requests are made for merging with `master` or `devel`.
 * The person making the pull request and the one accepting the merge _cannot_ be the same person.
 * Typically, wait a few days before merging, to allow for other developers to inspect the pull request.
