@@ -21,3 +21,5 @@
   * [Versioning](Development-Policy#versioning)
   * [Categorize Releases](Development-Policy#categorize-releases)
 * [Known Issues](KnownIssues)
+* Developer Protocols
+  * [Update KEGG in RAVEN](Update-KEGG-in-RAVEN)
