@@ -8,11 +8,11 @@
 * Getting Started
   * [Tutorials](Tutorials#tutorials)
   * [RAVEN Model Structure](RAVEN-Model-Structure)
-* Model Reconstruction from KEGG Database
-  * Option 1: [Based on KEGG Organism Three-Four Letter Code](Based-on-KEGG-Organism-Three-Four-Letter-Code#based-on-kegg-organism-three-four-letter-code)
-  * Option 2: Based on Homology Search Against KEGG Orthology-specific Hidden Markov Models
-    * Option 2-a: [Use Pre-Trained Hidden Markov Models](Use-Pre-Trained-Hidden-Markov-Models#use-pre-trained-hidden-markov-models)
-    * Option 2-b: [_de novo_ Generate Hidden Markov Models](de-novo-Generate-Hidden-Markov-Models#de-novo-generate-hidden-markov-models)
+* Model Reconstruction from KEGG
+  * Option 1: [Based on KEGG Organism Code](Based-on-KEGG-Organism-Three-Four-Letter-Code#based-on-kegg-organism-three-four-letter-code)
+  * Option 2: Based on Homology Search Against KEGG Orthology Specific HMMs
+    * Option 2-a: [Use Pre-Trained HMMs](Use-Pre-Trained-Hidden-Markov-Models#use-pre-trained-hidden-markov-models)
+    * Option 2-b: [_de novo_ Generate HMMs](de-novo-Generate-Hidden-Markov-Models#de-novo-generate-hidden-markov-models)
 * [Development Policy](Development-Policy)
   * [Bugfixes, New Features and Functions](Development-Policy#bugfixes-new-features-and-functions)
   * [Semantic Commits](Development-Policy#semantic-commits)
