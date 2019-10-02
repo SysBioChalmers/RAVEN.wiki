@@ -1,6 +1,6 @@
 ## Use Pre-Trained Hidden Markov Models
 
-For the _de novo_ reconstruction of the genome-scale metabolic models from KEGG, the RAVEN function _getKEGGModelForOrganism_ can use KEGG Orthology specific HMMs for a homology search. This option does not require KEGG FTP Subscription and is recommended for the most users. Considering all RAVEN versions, the two different pipelines were used to generate the KEGG Orthology specific HMM sets:
+For the _de novo_ reconstruction of the genome-scale metabolic models from KEGG, the RAVEN function _getKEGGModelForOrganism_ can use KEGG Orthology specific HMMs for a homology search. Such choice is particularly suitable if the target species is not listed in [KEGG Species List](https://www.genome.jp/kegg/catalog/org_list4.html). This option does not require KEGG FTP Subscription and is recommended for the most users. Considering all RAVEN versions, the two different pipelines were used to generate the KEGG Orthology specific HMM sets:
 
 * **The current pipeline**:
 CD-HIT was used to obtain the non-redundant representative KEGG Orthology protein sets. This program does the protein clustering using the defined identity overlap threshold values with the longest protein in the corresponding cluster. Multi sequence alignment with MAFFT was then performed for such non-redundant protein sets. Finally, multi sequence alignments were used as input to HMMER to train the KEGG Orthology specific HMM sets. The HMM archives contain only pre-trained HMMs.
