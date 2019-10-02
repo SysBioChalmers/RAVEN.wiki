@@ -1,6 +1,6 @@
 ## Installation
 ### Required Software
-* A functional [MATLAB](mathworks.com/products/matlab.html) installation (version 2013b or later)
+* A functional [MATLAB](mathworks.com/products/matlab.html) installation (version 2016b or later)
 
 ### Dependencies
 * [libSBML MATLAB API](https://sourceforge.net/projects/sbml/files/libsbml/5.16.0/stable/MATLAB%20interface/) (version 5.16 is recommended), which is utilised for importing and exporting GEMs in SBML format. Note: not needed if [the COBRA Toolbox](https://github.com/opencobra/cobratoolbox) is installed
