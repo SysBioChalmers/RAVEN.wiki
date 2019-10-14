@@ -16,8 +16,8 @@ The HMM sets can be downloaded **automatically** during the model reconstruction
 |     87.1     | [prok100_kegg87](https://chalmersuniversity.box.com/shared/static/u8c7ljqnzzii7oxg6g36lp7cgtgwu4ci)<br>[prok90_kegg87](https://chalmersuniversity.box.com/shared/static/u3z7s31q5be4zqpmmsxgvfb0ye1x2lez)<br>[prok50_kegg87](https://chalmersuniversity.box.com/shared/static/rsug46hptvoy7hurooi6fsc1hz2f5b6v) | prokaryota | cd-hit-v4.6.6<br>mafft-7.305<br>hmmer-3.1b2 | 100%<br>90%<br>50% | 90% |
 |     82.0     | [euk100_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/euk100_kegg82.zip)<br>[euk90_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/euk90_kegg82.zip)<br>[euk50_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/euk50_kegg82.zip) | eukaryota | cd-hit-v4.6.6<br>mafft-7.305<br>hmmer-3.1b2 | 100%<br>90%<br>50% | 90% |
 |     82.0     | [prok100_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/prok100_kegg82.zip)<br>[prok90_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/prok90_kegg82.zip)<br>[prok50_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/prok50_kegg82.zip) | prokaryota | cd-hit-v4.6.6<br>mafft-7.305<br>hmmer-3.1b2 | 100%<br>90%<br>50% | 90% |
-|     58.1     | [eukaryota](http://biomet-toolbox.chalmers.se/tools/downloadable/files/eukaryota.zip) | eukaryota | clustalw2<br>hmmer-2.3.2 | not applicable | not applicable |
-|     58.1     | [prokaryota](http://biomet-toolbox.chalmers.se/tools/downloadable/files/prokaryota.zip) | prokaryota | clustalw2<br>hmmer-2.3.2 | not applicable | not applicable |
+|     58.1     | [eukaryota](http://biomet-toolbox.chalmers.se/tools/downloadable/files/eukaryota.zip) | eukaryota | clustalw2<br>hmmer-2.3.2 | n/a | n/a |
+|     58.1     | [prokaryota](http://biomet-toolbox.chalmers.se/tools/downloadable/files/prokaryota.zip) | prokaryota | clustalw2<br>hmmer-2.3.2 | n/a | n/a |
 
 The model can be reconstructed by running the following command:
 ```matlab
