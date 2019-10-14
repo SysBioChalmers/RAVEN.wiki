@@ -1,12 +1,30 @@
-## The RAVEN Toolbox 2
-# ![The RAVEN Toolbox 2](https://raw.githubusercontent.com/SysBioChalmers/RAVEN/master/RAVEN2.png)
+# ![The RAVEN Toolbox 2](RAVEN2.png)
+
+[![Join the chat at https://gitter.im/SysBioChalmers/RAVEN](https://badges.gitter.im/SysBioChalmers/RAVEN.svg)](https://gitter.im/SysBioChalmers/RAVEN?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)[![GitHub release](https://img.shields.io/github/release/SysBioChalmers/RAVEN/all.svg)](https://GitHub.com/SysBioChalmers/RAVEN/releases/)
+
 The RAVEN (Reconstruction, Analysis and Visualization of Metabolic Networks) Toolbox 2 is a software suite for Matlab that allows for semi-automated reconstruction of genome-scale models (GEMs). It makes use of published models and/or KEGG, MetaCyc databases, coupled with extensive gap-filling and quality control features. The software suite also contains methods for visualizing simulation results and omics data, as well as a range of methods for performing simulations and analyzing the results. The software is a useful tool for system-wide data analysis in a metabolic context and for streamlined reconstruction of metabolic networks based on protein homology.
 
-## Contact Us
-For support, technical issues, bug reports _etc_., please [![Join the chat at https://gitter.im/SysBioChalmers/RAVEN](https://badges.gitter.im/SysBioChalmers/RAVEN.svg)](https://gitter.im/SysBioChalmers/RAVEN?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge). For other issues, please contact [Eduard Kerkhoven](https://github.com/edkerk).
-
 ## Cite Us
-If you are using RAVEN in any scientific work, please cite: [H. Wang, S. Marcišauskas et. al, “RAVEN 2.0: A versatile toolbox for metabolic network reconstruction and a case study on _Streptomyces coelicolor_” PLoS Comput. Biol., vol. 14, no. 10, p. 1006541, Oct. 2018.](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1006541)
+If you use RAVEN 2.0 in your scientific work, please cite:
+> Wang H, Marcišauskas S, Sánchez BJ, Domenzain I, Hermansson D, Agren R, Nielsen J, Kerkhoven EJ. (2018) RAVEN 2.0: A versatile toolbox for metabolic network reconstruction and a case study on _Streptomyces coelicolor_. PLoS Comput Biol 14(10): e1006541. doi:[10.1371/journal.pcbi.1006541](https://doi.org/10.1371/journal.pcbi.1006541).
+
+If you use any of the following functions, please also cite the relevant paper:
+
+* `getInitModel` and similar _INIT_ functions:
+  >Agren R _et al_. (2012) PLoS Comput Biol 8(5): e1002518. doi:[10.1371/journal.pcbi.1002518](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002518).
+  
+* `getInitModel` with a `taskFile` and similar _tINIT_ functions:
+  >Agren R _et al_. (2014) Mol Syst Biol 10(3): 721. doi:[10.1002/msb.145122](http://msb.embopress.org/content/10/3/721).
+
+* `randomSampling`:
+  >Bordel S _et al_. (2010) PLoS Comput Biol 6(7): e1000859. doi:[10.1371/journal.pcbi.1000859](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000859).
+
+* If you only use RAVEN 1.0 in your scientific work, please cite:
+  >Agren R _et al_. (2013) PLoS Comput Biol 9(3): e1002980. doi:[10.1371/journal.pcbi.1002980](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002980).
+
+
+## Contact Us
+For support, technical issues, bug reports etc., please [![Join the chat at https://gitter.im/SysBioChalmers/RAVEN](https://badges.gitter.im/SysBioChalmers/RAVEN.svg)](https://gitter.im/SysBioChalmers/RAVEN?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge). For other issues, please contact [Eduard Kerkhoven](https://github.com/edkerk).
 
 -----
 
