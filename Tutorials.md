@@ -21,4 +21,4 @@ Coming soon:
 
 |  Exercise  | Script Name | Brief Description |
 |:----------:|:---------------:|:---------:|
-| Exercise 6 | `tutorial6` | Show how to generate a draft GEM from another finalized (template) GEM while performing the homology search |
+| Exercise 6 | `n/a` | Soon to be released book chapter that details a protocol where protein homology is used to generate a draft GEM using a functional GEM from another species as template. For early access, please contact [@edkerk](https://github.com/edkerk). |
