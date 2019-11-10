@@ -1,7 +1,7 @@
 ## Tutorials
 The RAVEN Toolbox contains several tutorials which highlight the basic RAVEN functionality. While several scripts only demonstrate the RAVEN functions, the other ones have questions, which require the manual code changes to solve them.
 
-**NOTE:** The tutorial scripts are located in `RAVENdir/tutorial`
+**NOTE:** The tutorial scripts are located in `RAVENdir/tutorial`. Open `RAVEN tutorials.docx` document to get started.
 
 
 The following tutorials are available:
