@@ -252,7 +252,7 @@ Then make sure that the installed versions are the newest ones as identified in 
 * **IX-e**. If everything works fine, commit the changes done in `getKEGGModelForOrganism`.
 
 ## Step X. Fix the Remaining Parts of RAVEN and RAVEN Wiki:
-* **X-a**. Fix all the RAVEN functions which use `getKEGGModelForOrganism`, this includes `tutorial4`, `tutorial2018` and likely other functions, which were introduced after [RAVEN v2.2.2](https://github.com/SysBioChalmers/RAVEN/releases/tag/v2.2.2). Then commit the changes to `fix/keggUpdate`.
+* **X-a**. Fix all the RAVEN functions which use `getKEGGModelForOrganism`, this includes `tutorial5`, `tutorial6` and likely other functions, which were introduced after [RAVEN v2.2.2](https://github.com/SysBioChalmers/RAVEN/releases/tag/v2.2.2). Then commit the changes to `fix/keggUpdate`.
 * **X-b**. Check [the Wiki in the RAVEN Toolbox repository](https://github.com/SysBioChalmers/RAVEN/wiki) and update the pages reflecting the newest KEGG update. 
 
 ## Step XI. Create a Pull Request to `devel`:
