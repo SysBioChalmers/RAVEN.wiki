@@ -10,6 +10,8 @@ The HMM sets can be downloaded **automatically** during the model reconstruction
 
 | KEGG Release | Dataset/dataDir | Phylogeny | Software Used | CD-HIT Identity | CD-HIT Overlap |
 |:------------:|:---------------:|:---------:|:-------------:|:---------------:|:--------------:|
+|     94.0     | [euk100_kegg94](https://chalmersuniversity.box.com/shared/static/mktwxxvwvgalg5r6hqoc1otxkorl17fz)<br>[euk90_kegg94](https://chalmersuniversity.box.com/shared/static/cejy97gxszz9gp7mt6c05lzvs3k87w0e)<br>[euk50_kegg94](https://chalmersuniversity.box.com/shared/static/ja0vynyvmtwjw3dlavxk9ajoh2llv0hw) | eukaryota | cd-hit-v4.8.1<br>mafft-7.467<br>hmmer-3.3 | 100%<br>90%<br>50% | 90% |
+|     94.0     | [prok100_kegg94](https://chalmersuniversity.box.com/shared/static/swtz5pk6fuuo3e66itijl513vynrtlge)<br>[prok90_kegg94](https://chalmersuniversity.box.com/shared/static/crxt4ph7coyh9za7rw1zktugr29kpqf0)<br>[prok50_kegg94](https://chalmersuniversity.box.com/shared/static/x6um3s66abmue4yi8ws389xntwh7l30v) | prokaryota | cd-hit-v4.8.1<br>mafft-7.467<br>hmmer-3.3 | 100%<br>90%<br>50% | 90% |
 |     91.0     | [euk100_kegg91](https://chalmersuniversity.box.com/shared/static/g54v35bgs7jkwnfkex67nv85izcgkrzd)<br>[euk90_kegg91](https://chalmersuniversity.box.com/shared/static/c9v85di90a2htiia8a7nhgwzmgtd0k4u)<br>[euk50_kegg91](https://chalmersuniversity.box.com/shared/static/w1713ndbplvdha26dj1n5oi826153lfp) | eukaryota | cd-hit-v4.8.1<br>mafft-7.427<br>hmmer-3.2.1 | 100%<br>90%<br>50% | 90% |
 |     91.0     | [prok100_kegg91](https://chalmersuniversity.box.com/shared/static/3h8a21cjc0mifj9mqrwlpdoxq8g6u02d)<br>[prok90_kegg91](https://chalmersuniversity.box.com/shared/static/vvwvdkln7bn9nca08567iiuoirp3rdqy)<br>[prok50_kegg91](https://chalmersuniversity.box.com/shared/static/l6jf5sg135yhd3zjek7ssds6agw5gc8f) | prokaryota | cd-hit-v4.8.1<br>mafft-7.427<br>hmmer-3.2.1 | 100%<br>90%<br>50% | 90% |
 |     87.1     | [euk100_kegg87](https://chalmersuniversity.box.com/shared/static/13x9tuuux0gkni0grw6fnhjdtziva4tp)<br>[euk90_kegg87](https://chalmersuniversity.box.com/shared/static/gv8boei9nrt5s1od7da0nrtqx18a1k3f)<br>[euk50_kegg87](https://chalmersuniversity.box.com/shared/static/f27ofcyu7s7xw1ftjrn864w3c0vgnksa) | eukaryota | cd-hit-v4.6.6<br>mafft-7.305<br>hmmer-3.1b2 | 100%<br>90%<br>50% | 90% |
@@ -21,6 +23,6 @@ The HMM sets can be downloaded **automatically** during the model reconstruction
 
 The model can be reconstructed by running the following command:
 ```matlab
-model=getKEGGModelForOrganism('abc','inputFasta.fa','euk100_kegg91','outputDirectory',true,true,true,true,10^-50,0.8,0.3,-1,inf,1);
+model=getKEGGModelForOrganism('abc','inputFasta.fa','euk100_kegg94','outputDirectory',true,true,true,true,10^-50,0.8,0.3,-1,inf,1);
 ```
 NOTE: Unlike in [the model reconstruction based on KEGG Organism three-four letter code](https://github.com/SysBioChalmers/RAVEN/wiki/Based-on-KEGG-Organism-Three-Four-Letter-Code#based-on-kegg-organism-three-four-letter-code), the first input parameter is only used in `model.id` and does not influence the homology search in any way, so any string can be used here.
