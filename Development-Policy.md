@@ -45,9 +45,10 @@ RAVEN Toolbox follows [semantic versioning](https://semver.org/). After each suc
 
 Ensure that the documentation is also updated (in `devel`) before creating a PR to `master`. Firstly, completely remove `doc` folder from the RAVEN root directory. Then run the code from the same working directory:
 ```matlab
-m2html('mFiles',{'core','external','external\kegg','external\metacyc','hpa','INIT','installation','io',...
-'legacy\external','pathway','plotting','solver','struct_conversion','testing'},'htmldir','doc')
+m2html('mFiles',{'core','external','external/kegg','external/metacyc','hpa','INIT','installation','io',...
+'legacy/external','pathway','plotting','solver','struct_conversion','testing'},'htmldir','doc')
 ```
+NOTE: If using Windows, replace slash characters with backslashes
 
 ### Categorize Releases
 * PRs pushed into `master` should be patch releases by default.
