@@ -25,4 +25,4 @@ The model can be reconstructed by running the following command:
 ```matlab
 model=getKEGGModelForOrganism('abc','inputFasta.fa','euk100_kegg94','outputDirectory',true,true,true,true,10^-50,0.8,0.3,-1,inf,1);
 ```
-NOTE: Unlike in [the model reconstruction based on KEGG Organism three-four letter code](https://github.com/SysBioChalmers/RAVEN/wiki/Based-on-KEGG-Organism-Three-Four-Letter-Code#based-on-kegg-organism-three-four-letter-code), the first input parameter is only used in `model.id` and does not influence the homology search in any way, so any string can be used here.
+NOTE: Unlike in [the model reconstruction based on KEGG Organism three-four letter code](https://github.com/SysBioChalmers/RAVEN/wiki/Based-on-KEGG-Organism-Code), the first input parameter is only used in `model.id` and does not influence the homology search in any way, so any string can be used here.
