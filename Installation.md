@@ -33,7 +33,7 @@ setRavenSolver('solverName')
 
 Available solver names are ```gurobi``` and ```cobra```.
 
-In Unix-based systems _checkInstallation_ also checks the consistency of external binary programs. If these binaries are broken, they need to be re-compiled from their corresponding source codes. See the documentation for the corresponding software for more details.
+The function _checkInstallation_ also checks the consistency of external binary programs. If these binaries are broken, they need to be re-compiled from their corresponding source codes. See the documentation for the corresponding software for more details.
 
 #### libSBML
 1. Download libSBML from the link [above](#dependencies) and install to your favourite directory.
