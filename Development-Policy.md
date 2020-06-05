@@ -35,7 +35,7 @@ More detailed explanation or comments can be left in the commit description.
 * Do some testing to ensure that the new binaries are working correctly. Upon successful tests, create a Pull Request to `devel` branch.
 
 ### Pull Requests
-* No changes should be directly commited to the `master` or `devel` branches. Commits are made to side-branches, after which pull requests are made for merging with `master` or `devel`.
+* No changes should be directly committed to the `master` or `devel` branches. Commits are made to side-branches, after which pull requests are made for merging with `master` or `devel`.
 * The person making the pull request and the one accepting the merge _cannot_ be the same person.
 * Typically, wait a few days before merging, to allow for other developers to inspect the pull request.
 * A merge with the master branch invokes a new release (see [versioning](#versioning)).
