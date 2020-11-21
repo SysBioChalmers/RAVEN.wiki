@@ -43,13 +43,7 @@ More detailed explanation or comments can be left in the commit description.
 ### Versioning
 RAVEN Toolbox follows [semantic versioning](https://semver.org/). After each successful Pull Request (PR) to `master`, the `version.txt` file should be updated in a separate PR. When this PR is merged, a new [release](https://github.com/SysBioChalmers/RAVEN/releases) should be specified, with a list detailing the most significant changes since the previous release.
 
-Ensure that the documentation is also updated (in `devel`) before creating a PR to `master`. Firstly, completely remove `doc` folder from the RAVEN root directory. Then run the code from the same working directory:
-```matlab
-m2html('mFiles',{'core','external','external/kegg','external/metacyc','hpa','INIT',...
-'installation','io','legacy/external','pathway','plotting','solver',...
-'struct_conversion','testing'},'htmldir','doc')
-```
-NOTE: If using Windows, replace slash characters with backslashes
+Ensure that the documentation is also updated (in `devel`) before creating a PR to `master`. It can be updated by running `updateDocumentation()`.
 
 ### Categorize Releases
 * PRs pushed into `master` should be patch releases by default.
