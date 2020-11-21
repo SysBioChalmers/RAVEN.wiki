@@ -13,6 +13,6 @@ RAVEN versions are bundled and therefore compatible with particular KEGG and Met
 |  v2.1.0 - v2.2.1   |     87.1     |      v22.5      |  v2.00   |
 |  v2.2.2   |     87.1     |      v22.5      |  n/a  |
 |  v2.3.0-v2.3.1   |     91.0     |      v22.5      |  n/a  |
-|  v2.4.0   |     94.0     |      v23.5      |  n/a  |
+|  v2.4.0-v2.4.1   |     94.0     |      v23.5      |  n/a  |
 
 \* - pre-trained HMMs are not available to download due to incomplete information used to generate KEGG *.mat files
