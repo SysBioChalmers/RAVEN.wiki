@@ -5,16 +5,20 @@ In order to successfully run RAVEN functions, the model must contain the fields 
 | Field name | Subfield name | Data type | Description | Example | Comments |
 |---|---|---|---|---|---|
 | **`id`** |  | String | Model ID | iAL1006 | If missing during the model export, it is exported as 'blankID' |
-| **`description`** |  | String | Model name | Penicillium chrysogenum genome-scale model | If missing during the model export, it is exported as 'blankName' |
+| **`name`** |  | String | Model name | Penicillium chrysogenum genome-scale model | If missing during the model export, it is exported as 'blankName' |
+| `version` |  | String | Model version | 1.3.2 |  Not (yet) stored & retrieved from SBML |
+| `date` |  | String | Date model file was written | 2021-04-08 | Not (yet) stored & retrieved from SBML |
 | `annotation` |  | Struct | Additional information about the model |  |  |
 |  | `defaultLB` | Double | Default lower bound values for reactions | -1000 | This value is used only if lower bound and upper bound values are not defined |
 |  | `defaultUB` | Double | Default upper bound values for reactions | 1000 | This value is used only if lower bound and upper bound values are not defined |
 |  | `givenName` | String | The name of the main model author | Rasmus |  |
 |  | `familyName` | String | The surname of the main model author | Agren |  |
-|  | `email` | String | An e-mail address of the main model author | rasmus.agren@scilifelab.se |  |
+|  | `authors` | String | List of authors / contributors | Jonathan Robinson, Hao Wang, Pierre-Etienne Cholley, Pinar Kocabas |  Not (yet) stored & retrieved from SBML |
+|  | `email` | String | An e-mail address of the main model author | eduardk@chalmers.se |  |
 |  | `organization` | String | The organization of the main model author | Chalmers University of Technology |  |
 |  | `taxonomy` | String | The taxonomy ID for the target species | taxonomy/5076 |  |
 |  | `note` | String | Additional comments about the model | This is a reconstruction of the biochemical network of the filamentous fungi <i>Penicillium chrysogenum</i> |  |
+|  | `sourceUrl` | String | Link to the repository where the model is maintained | https://github.com/SysBioChalmers/yeast-GEM |  Not (yet) stored & retrieved from SBML |
 | **`rxns`** |  | Column Cell Array of Strings | Reaction IDs | r0003 |  |
 | **`mets`** |  | Column Cell Array of Strings | Metabolite IDs | LLACb |  |
 | **`S`** |  | Sparse or Full Matrix of Double | Stoichiometric (S) matrix |  |  |
