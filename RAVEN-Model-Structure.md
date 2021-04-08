@@ -18,7 +18,7 @@ In order to successfully run RAVEN functions, the model must contain the fields 
 |  | `organization` | String | The organization of the main model author | Chalmers University of Technology |  |
 |  | `taxonomy` | String | The taxonomy ID for the target species | taxonomy/5076 |  |
 |  | `note` | String | Additional comments about the model | This is a reconstruction of the biochemical network of the filamentous fungi <i>Penicillium chrysogenum</i> |  |
-|  | `sourceUrl` | String | Link to the repository where the model is maintained | https://github.com/SysBioChalmers/yeast-GEM |  Not (yet) stored & retrieved from SBML |
+|  | `sourceUrl` | String | Link to the repository where the model is maintained | https://github.com/org/repo | Not (yet) stored & retrieved from SBML |
 | **`rxns`** |  | Column Cell Array of Strings | Reaction IDs | r0003 |  |
 | **`mets`** |  | Column Cell Array of Strings | Metabolite IDs | LLACb |  |
 | **`S`** |  | Sparse or Full Matrix of Double | Stoichiometric (S) matrix |  |  |
