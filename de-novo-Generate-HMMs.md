@@ -1,5 +1,5 @@
 ## de novo Generate Hidden Markov Models
-The users who have their own [KEGG FTP Subscription](https://www.bioinformatics.jp/en/keggftp.html) can use KEGG FTP dump files as input in `getKEGGModelForOrganism`. This provides an ability to reconstruct the model from the latest KEGG version available at the time while optimizing all the parameter settings in `getKEGGModelForOrganism` for the best result. The user should therefore firstly delete all `kegg***.mat` files from `RAVENdir/external/kegg` and put the following files into the same directory:
+The users who have their own [KEGG FTP Subscription](https://www.pathway.jp/en/academic.html) can use KEGG FTP dump files as input in `getKEGGModelForOrganism`. This provides an ability to reconstruct the model from the latest KEGG version available at the time while optimizing all the parameter settings in `getKEGGModelForOrganism` for the best result. The user should therefore firstly delete all `kegg***.mat` files from `RAVENdir/external/kegg` and put the following files into the same directory:
 * `reaction`. Can be retrieved from `/kegg/ligand/reaction.tar.gz`.
 * `reaction.lst`. Can be retrieved from `/kegg/ligand/reaction.tar.gz`.
 * `reaction_mapformula.lst`. Can be retrieved from `/kegg/ligand/reaction.tar.gz`.
