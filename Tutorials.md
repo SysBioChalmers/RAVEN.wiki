@@ -1,5 +1,5 @@
 ## Tutorials
-The RAVEN Toolbox contains several tutorials which highlight the basic RAVEN functionality. While several scripts only demonstrate the RAVEN functions, the other ones have questions, which require the manual code changes to solve them.
+The RAVEN Toolbox contains several tutorials which highlight the basic RAVEN functionality. While several scripts only demonstrate the RAVEN functions, the other ones have questions, which require manual code changes to solve them.
 
 **NOTE:** The tutorial scripts are located in `RAVENdir/tutorial`. Open `RAVEN tutorials.docx` document to get started.
 
@@ -21,4 +21,4 @@ Coming soon:
 
 |  Tutorial  | Script Name | Brief Description |
 |:----------:|:---------------:|:---------:|
-| Tutorial 7 | `n/a` | Soon to be released book chapter that details a protocol where protein homology is used to generate a draft GEM using a functional GEM from another species as template. For early access, please contact [@edkerk](https://github.com/edkerk). |
+| Tutorial 7 | `n/a` | Soon-to-be-released book chapter that details a protocol where protein homology is used to generate a draft GEM using a functional GEM from another species as a template. For early access, please contact [@edkerk](https://github.com/edkerk). |
