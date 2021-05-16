@@ -16,7 +16,7 @@ Obtain the RAVEN Toolbox in one of the following ways:
 ```bash
 git clone --depth=1 https://github.com/SysBioChalmers/RAVEN.git
 ```
-* Alternatively, download the latest [release](https://github.com/SysBioChalmers/RAVEN/releases) of the RAVEN Toolbox and extract to your favourite directory.
+* Alternatively, download the latest [release](https://github.com/SysBioChalmers/RAVEN/releases) of the RAVEN Toolbox and extract it to your favourite directory.
 
 Once extracted, ensure that all other software dependencies (e.g. libSBML, Gurobi) are installed (see above for [list](#dependencies), below for [instructions](#libSBML). Then, open MATLAB and run the following command:
 ```matlab
@@ -25,7 +25,7 @@ checkInstallation
 ```
 where ```[location]``` is the directory where you installed RAVEN.
 
-This function checks the functionality for libSBML MATLAB API and solver software. It automatically recognises which solvers are installed and sets the first functional solver as the default RAVEN solver. The default RAVEN solver be changed any time by typing in Matlab:
+This function checks the functionality for libSBML MATLAB API and solver software. It automatically recognises which solvers are installed and sets the first functional solver as the default RAVEN solver. The default RAVEN solver can be changed any time by typing in Matlab:
 
 ```matlab
 setRavenSolver('solverName')
