@@ -2,11 +2,11 @@
 
 Anybody is welcome to contribute to the development of the RAVEN Toolbox, but please abide by the following guidelines.
 
-Each function should start with a commented section describing the function and explaining the parameters. Existing functions can clarify what style should be used. When making *any* changes to an existing function (`*.m`-file), change the date and name of developer near the bottom of this commented section.
+Each function should start with a commented section describing the function and explaining the parameters. Existing functions can clarify what style should be used.
 
 ### Bugfixes, New Features and Functions
-* For any development, whether bugfixes, introducing new functions or new/updated features for existing functions: make a separate branch from `devel` and name the branch for instance after the function/feature you are fixing/developing. If you work on a fix, start the branch name with `fix/`, if you work on a feature, start the branch name with `feat/`. Examples: `fix/format_reactions` or `feat/new_algorithms`.
-* Make commits to this branch while developing. Aim for backwards compatibility, and try to avoid very new MATLAB functions when possible, to accommodate users with older MATLAB versions.
+* For any development, whether bug fixes, introducing new functions or new/updated features for existing functions: make a separate branch from `devel` and name the branch for instance after the function/feature you are fixing/developing. If you work on a fix, start the branch name with `fix/`, if you work on a feature, start the branch name with `feat/`. Examples: `fix/format_reactions` or `feat/new_algorithms`.
+* Make commits to this branch while developing. Aim for backward compatibility, and try to avoid very new MATLAB functions when possible, to accommodate users with older MATLAB versions.
 * When you are happy with your new function/feature, make a pull request to the `devel` branch. Also, see [Pull request](#pull-request) below.
 
 ### Semantic Commits
@@ -24,18 +24,18 @@ feat: exportModel additional export to YAML
 chore: update KEGG model to version 83.0
 fix: optimizeProb parsing results from Gurobi
 ```
-More detailed explanation or comments can be left in the commit description.
+A more detailed explanation or comments can be left in the commit description.
 
 ### External Software Update
 * Once the newer version for any external software (BLAST+, CD-HIT, DIAMOND, HMMER, MAFFT, WoLFPSORT) is available, identify the newest version which is simultaneously available for macOS, Unix/Linux and Windows
-* Create a separate branch from `devel` branch and name it e.g. `chore/updateBinaries`
+* Create a separate branch from the `devel` branch and name it e.g. `chore/updateBinaries`
 * Commit the changes for each program and operating system separately, e.g. `chore: update HMMER (Win) to 3.2.1`
 * As soon as all binaries for particular program are updated through commits, update the corresponding license file, if available and place it in e.g. `software/blast+` directory.
 * Update the version number in `RAVENdir/software/version.txt` file.
-* Do some testing to ensure that the new binaries are working correctly. Upon successful tests, create a Pull Request to `devel` branch.
+* Do some testing to ensure that the new binaries are working correctly. Upon successful tests, create a Pull Request to the `devel` branch.
 
 ### Pull Requests
-* No changes should be directly committed to the `master` or `devel` branches. Commits are made to side-branches, after which pull requests are made for merging with `master` or `devel`.
+* No changes should be directly committed to the `master` or `devel` branches. Commits are made to side branches, after which pull requests are made for merging with `master` or `devel`.
 * The person making the pull request and the one accepting the merge _cannot_ be the same person.
 * Typically, wait a few days before merging, to allow for other developers to inspect the pull request.
 * A merge with the master branch invokes a new release (see [versioning](#versioning)).
@@ -47,7 +47,7 @@ Ensure that the documentation is also updated (in `devel`) before creating a PR 
 
 ### Categorize Releases
 * PRs pushed into `master` should be patch releases by default.
-* Developers who push PRs to `devel` may propose target release categories (e.g. minor or patch) that can be commented and discussed by reviewers and other developers.
+* Developers who push PRs to `devel` may propose target release categories (e.g. minor or patch) that can be commented on and discussed by reviewers and other developers.
 * As a result of the above step, minor releases hopefully can be determined.
 * To help the process of categorizing releases, some conditions are suggested qualification for minor releases:
     * with database updates (e.g. KEGG, MetaCyc)
