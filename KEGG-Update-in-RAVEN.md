@@ -1,6 +1,6 @@
 # The Developer Protocol for KEGG Update in The RAVEN Toolbox
 
-This is the step-by-step protocol for RAVEN developers to update KEGG database which comes bundled with The RAVEN Toolbox 2. Since the database is updated from KEGG FTP dump files, it is necessary to have [KEGG FTP Subscription](https://www.bioinformatics.jp/en/keggftp.html). The protocol includes the detailed overview how to generate new KEGG database and KEGG Orthology (KO) specific Hidden Markov Model (HMM) sets from KEGG FTP content. In addition, the key KEGG FTP dump files are saved for the later use, so the user can always completely re-run the full KEGG update for RAVEN using these files. This is helpful once the major inconsistencies are found in KEGG `mat` files or HMM sets, just in case.
+This is the step-by-step protocol for RAVEN developers to update the KEGG database which comes bundled with The RAVEN Toolbox 2. Since the database is updated from KEGG FTP dump files, it is necessary to have [KEGG FTP Subscription](https://www.bioinformatics.jp/en/keggftp.html). The protocol includes a detailed overview of how to generate a new KEGG database and KEGG Orthology (KO) specific Hidden Markov Model (HMM) sets from KEGG FTP content. In addition, the key KEGG FTP dump files are saved for later use, so the user can always completely re-run the full KEGG update for RAVEN using these files. This is helpful once the major inconsistencies are found in KEGG `mat` files or HMM sets, just in case.
 
 **NOTE**: The single users who only aim to reconstruct a model from KEGG FTP dump files, should use [this guide](https://github.com/SysBioChalmers/RAVEN/wiki/de-novo-Generate-Hidden-Markov-Models#de-novo-generate-hidden-markov-models) instead.
 
@@ -58,12 +58,12 @@ This is the step-by-step protocol for RAVEN developers to update KEGG database w
 * **II-e**. Run `checkInstallation` to ensure that RAVEN is working fine.
 
 ## Step III. Compile and Update the External Binaries in RAVEN:
-**NOTE**: During this step, we only consider updating the external binaries required in KEGG-based GEM reconstruction: `MAFFT`, `CD-HIT` and `HMMER`. While the update is super simple for `MAFFT`, it takes the additional efforts and time to prepare the updates for `CD-HIT` and `HMMER`. The latter are complicated due to the need to prepare the binaries for all three systems (macOS, Unix/Linux and Windows).
+**NOTE**: During this step, we only consider updating the external binaries required in KEGG-based GEM reconstruction: `MAFFT`, `CD-HIT` and `HMMER`. While the update is super simple for `MAFFT`, it takes additional efforts and time to prepare the updates for `CD-HIT` and `HMMER`. The latter is complicated due to the need to prepare the binaries for all three systems (macOS, Unix/Linux and Windows).
 
 * **III-a**. Update `MAFFT`: As it is with version 7.427, the developer distributes the standalone _all-in-one packages_ for macOS, Unix and Windows systems:
-  * **III-a-i**. Go to the [official `MAFFT` website](https://mafft.cbrc.jp/alignment/software/) and identify the latest available version, which is **simultaneously** available as _all-in-one package_ for macOS, Unix/Linux and Windows. Regarding Unix/Linux, do not consider `rpm`, `deb` versions, but search for _Portable package_ instead. If the newest version is not available for all three systems, use the older version which is available for all three systems. For instance, in August 2019 the newest `MAFFT` version for Windows was 7.429, but since it was not available for other two systems, the older version 7.427, which was available for all three systems, was considered.
+  * **III-a-i**. Go to the [official `MAFFT` website](https://mafft.cbrc.jp/alignment/software/) and identify the latest available version, which is **simultaneously** available as _all-in-one package_ for macOS, Unix/Linux and Windows. Regarding Unix/Linux, do not consider `rpm`, `deb` versions, but search for _Portable package_ instead. If the newest version is not available for all three systems, use the older version which is available for all three systems. For instance, in August 2019 the newest `MAFFT` version for Windows was 7.429, but since it was not available for the other two systems, the older version 7.427, which was available for all three systems, was considered.
   * **III-a-ii**. Remove all the files from `RAVENdir/software/mafft` directory.
-  * **III-a-iii**. Download the three `MAFFT` _all-in-one_/_portable_ _packages_ identified in **Step III-a-i**. Also download the license file (e.g. version 7.427 has BSD license). Place all the download files in `RAVENdir/software/mafft` directory.
+  * **III-a-iii**. Download the three `MAFFT` _all-in-one_/_portable_ _packages_ identified in **Step III-a-i**. Also, download the license file (e.g. version 7.427 has a BSD license). Place all the download files in `RAVENdir/software/mafft` directory.
   * **III-a-iv**. Extract all three downloaded archives. Ensure that all three `MAFFT` executable files, called as `mafft.bat`, are available in the following directories:
     * `RAVENdir/software/mafft/mafft-linux64/mafft.bat`
     * `RAVENdir/software/mafft/mafft-mac/mafft.bat`
@@ -111,7 +111,7 @@ This is the step-by-step protocol for RAVEN developers to update KEGG database w
     brew install cd-hit
     brew install hmmer
     ```
-    **NOTE**: It is strongly recommended to use the latest LTS version of Ubuntu. One may also use cluster, but its relatively old kernel may compromise the binaries in systems using newer kernels. In addition, one may try install `CD-HIT` and `HMMER` using `apt install`, but it is very unlikely that the latest versions are fetched.
+    **NOTE**: It is strongly recommended to use the latest LTS version of Ubuntu. One may also use cluster, but its relatively old kernel may compromise the binaries in systems using newer kernels. In addition, one may try to install `CD-HIT` and `HMMER` using `apt install`, but it is very unlikely that the latest versions are fetched.
 Then make sure that the installed versions are the newest ones as identified in **Step III-b-i**. If they are, the NOTE below in grey can be skipped.
      > **NOTE**: If the installed versions are not the newest ones, they must be recompiled manually. Firstly, the binaries can be recompiled in `Terminal` using `Homebrew` by running:
     ```Terminal
@@ -131,13 +131,13 @@ Then make sure that the installed versions are the newest ones as identified in 
     ```
     > to perform the compilation.
     
-    Since the required versions for `CD-HIT` and `MAFFT` are fetched/compiled, locate the required binaries and copy then into RAVEN. Locate and copy the binaries using the following commands:
+    Since the required versions for `CD-HIT` and `MAFFT` are fetched/compiled, locate the required binaries and copy them into RAVEN. Locate and copy the binaries using the following commands:
     ```Terminal
     cp `which cd-hit` RAVENdir/software/cd-hit/cd-hit
     cp `which hmmbuild` RAVENdir/software/hmmer/hmmbuild
     cp `which hmmsearch` RAVENdir/software/hmmer/hmmsearch
     ```
-  * **III-b-v**. In Windows, the only available option to install `CD-HIT` and `HMMER` is through the manual binaries compilation. We do it in `Cygwin` (64-bit version). Even if `Cygwin` is already installed in the computer, download the [`Cygwin` installer](https://www.cygwin.com/) again and select the following packages during installation:
+  * **III-b-v**. In Windows, the only available option to install `CD-HIT` and `HMMER` is through the manual binaries compilation. We do it in `Cygwin` (64-bit version). Even if `Cygwin` is already installed on the computer, download the [`Cygwin` installer](https://www.cygwin.com/) again and select the following packages during installation:
     * gcc-g++ : - GNU Compiler Collection (c++)
     * openssh : the openssh server and client programs
     * make : the gnu version of the make utility
@@ -152,7 +152,7 @@ Then make sure that the installed versions are the newest ones as identified in 
     
     Open `Cygwin Terminal` and navigate to `Downloads` directory. Then go inside `CD-HIT source code directory` and compile the code by typing `make`. After the compilation, notice that the new file called `cd-hit.exe` is generated in the existing directory. Copy this file into `cdhit_bin` folder. Thereafter, go inside `HMMER source code directory` and compile the code by typing `./configure` and then `make`. After the compilation, notice that the binary files `hmmbuild.exe` and `hmmsearch.exe` were generated in `src` directory. Copy both files into `hmmer_bin` folder.
 
-    Now it is time to find which `dll` files are required to run these newly created `CD-HIT` and `HMMER` binaries. To find this, one should run each `exe` file as long as Windows gives errors about missing `dll` files. All the missing `dll` files can be found in `Cygwin` installation directory, e.g. `c:\cygwin64\bin`. The missing `dll` files must be copied into the same folder as the corresponding exe files. Once all the errors regarding the missing `dll` files are gone for all three binary `exe` files, the job is completed.
+    Now it is time to find which `dll` files are required to run these newly created `CD-HIT` and `HMMER` binaries. To find this, one should run each `exe` file as long as Windows gives errors about missing `dll` files. All the missing `dll` files can be found in `Cygwin` installation directory, e.g. `c:\cygwin64\bin`. The missing `dll` files must be copied into the same folder as the corresponding `exe` files. Once all the errors regarding the missing `dll` files are gone for all three binary `exe` files, the job is completed.
 
     **NOTE**: One can test the executables in `PowerShell`. Just navigate to the directory where binaries are and type e.g. `./cd-hit`.
 
@@ -164,18 +164,18 @@ Then make sure that the installed versions are the newest ones as identified in 
 
   * **III-b-viii**. Commit the changes through 8 commits: six commits for each operating system, one commit for the license files and one commit for the version change in `RAVENdir/software/versions.txt`.
 
-* **III-c**. Run `checkInstallation` and ensure that no errors are given in all three systems: macOS, Unix/Linux (cluster can be used for a testing) and Windows.
+* **III-c**. Run `checkInstallation` and ensure that no errors are given in all three systems: macOS, Unix/Linux (cluster can be used for testing) and Windows.
 
 ## Step IV. Configure MATLAB:
 * **IV-a**. The step where the protein sequences are re-organised from `genes.pep` into KEGG Orthology (KO) specific multi-fasta files requires the additional amount of **Java Heap Memory**. Increase **Java Heap Size** in MATLAB by going to _Preferences_ and then finding _General_ -> _Java Heap Size_ option. It is recommended to increase the value to at least **2048 MB**. MATLAB restart may be required upon this change.
 
-**NOTE**: The increased requirement for Java Heap Memory is currently the only restriction which prevents running KEGG database update in the cluster. The cluster may be used to update KEGG database as soon as one finds how to increase Java Heap Size for MATLAB in cluster.
+**NOTE**: The increased requirement for Java Heap Memory is currently the only restriction that prevents running KEGG database update in the cluster. The cluster may be used to update the KEGG database as soon as one finds how to increase Java Heap Size for MATLAB in the cluster.
 
 ## Step V. Update KEGG Database in RAVEN:
 * **V-a**. Go to the RAVEN installation directory, then navigate to `external` and `kegg` sub-directories and remove the existing KEGG database from RAVEN by removing all the 5 files in `mat` format.
 * **V-b**. Move 6 pre-processed files obtained during **Step I** (excluding `genes.pep` and `taxonomy`) into `kegg` directory.
 * **V-c**. Set `keggUpdate` as the Current Folder in MATLAB.
-* **V-d**. Re-generate `mat` files from the pre-processed KEGG FTP files. This can be done by generating the draft GEM for _Saccharomyces cerevisiae_. Here we do not provide _S. cerevisiae_ proteome and instead just asking to fetch all the KEGG reactions associated with _S. cerevisiae_ three letter code:
+* **V-d**. Re-generate `mat` files from the pre-processed KEGG FTP files. This can be done by generating the draft GEM for _Saccharomyces cerevisiae_. Here we do not provide _S. cerevisiae_ proteome and instead just asking to fetch all the KEGG reactions associated with _S. cerevisiae_ three-letter code:
     ```matlab
     model = getKEGGModelForOrganism(‘sce’);
     ```
@@ -190,12 +190,12 @@ Then make sure that the installed versions are the newest ones as identified in 
     euk100=getKEGGModelForOrganism('sce','sce.fa','euk100_keggXX','out_euk100_keggXX',true,true,true,true,10^-50,0.8,0.3,-1,inf,1);
     ```
   Such reconstruction may take up to 5-6 hours. The new file `keggPhylDist.mat` should appear in `kegg` directory.
-* **VI-d**. Delete the file `genes.pep` from `keggdb` directory. This file is no longer necessary, since the protein sequences are already pre-processed into KO-specific multi-fasta files in `fasta` directory.
+* **VI-d**. Delete the file `genes.pep` from `keggdb` directory. This file is no longer necessary since the protein sequences are already pre-processed into KO-specific multi-fasta files in `fasta` directory.
 * **VI-e**. Move the file `taxonomy` from `keggdb` to `KEGG FTP dump files` directory.
 * **VI-f**. Remove all the files from `aligned` directory.
 * **VI-g**. Copy the entire `fasta` folder to `keggUpdate` directory. Then remove all the files from `keggUpdate /euk100_keggXX/fasta`.
 * **VI-h**. Remove `out_euk100_keggXX` directory.
-* **VI-i**. The newly trained HMM set `euk100_keggXX` is finished. Compress it while saving the archive as `euk100_keggXX.zip`. Make sure that the archive does not contain any macOS specific files (e.g. `.DS_Store`).
+* **VI-i**. The newly trained HMM set `euk100_keggXX` is finished. Compress it while saving the archive as `euk100_keggXX.zip`. Make sure that the archive does not contain any macOS-specific files (e.g. `.DS_Store`).
 * **VI-j**. Since the full set of KEGG `mat` files is generated, commit the changes. Once committing, mark **only** these 5 `mat` files, nothing else!
 
 ## Step VII. Prepare for the Remaining HMM Sets Generation:
@@ -233,12 +233,12 @@ Then make sure that the installed versions are the newest ones as identified in 
   * `prok90_keggXX.zip`
   * `prok50_keggXX.zip`
     
-  Make sure that the archives do not contain any macOS specific files and directories (e.g. `.DS_Store`, `__MACOSX`).
+  Make sure that the archives do not contain any macOS-specific files and directories (e.g. `.DS_Store`, `__MACOSX`).
 
 ## Step IX. Upload the Newly Trained HMM Sets to Box Sync and Add the Download Links to RAVEN:
-* **IX-a**. In the system taskbar, open Box Sync application and then click on _Open Box.com_. Proceed with the Chalmers login credentials and observe the personal Box Sync content in a Web Browser. Then navigate to `keggUpdate` directory.
-* **IX-b**. Right-click on `euk100_keggXX.zip` and select _Share_. And then click on _Enable sharing link_ slider. Repeat the same procedure for the remaining 5 `zip` files, except `fasta_keggXX.zip`. The direct link can be found in the _Link Settings_ section accessible once the link-sharing has been enabled in the previous step. Then copy the random sharing link to the text editor. The link should be something like https://chalmersuniversity.box.com/shared/static/13x9tuuux0gkni0grw6fnhjdtziva4tp.zip. In this example, the preceding part “https://chalmersuniversity.box.com/shared/static” can be considered as “the dummy string” while the remaining part “13x9tuuux0gkni0grw6fnhjdtziva4tp.zip” can be labelled as “the unique string”.
-* **IX-c**. Open `getKEGGModelForOrganism.m` file and locate the part with `hmmOptions` and `hmmLinks`. Modify `hmmOptions` array values to `euk100_keggXX`, etc. Then update `hmmLinks` with “the unique strings” to the each training set correspondingly (in the same order as it appears in `hmmOptions`). The last step is to change “the dummy string”. Therefore locate the line using `websave` function and replacing the existing string with a new one. This line should be just a several lines below than `hmmLinks` and `hmmOptions`. Do not forget to save the changes in modified function.
+* **IX-a**. In the system taskbar, open the Box Sync application and then click on _Open Box.com_. Proceed with the Chalmers login credentials and observe the personal Box Sync content in a Web Browser. Then navigate to `keggUpdate` directory.
+* **IX-b**. Right-click on `euk100_keggXX.zip` and select _Share_. And then click on the _Enable sharing link_ slider. Repeat the same procedure for the remaining 5 `zip` files, except `fasta_keggXX.zip`. The direct link can be found in the _Link Settings_ section accessible once the link-sharing has been enabled in the previous step. Then copy the random sharing link to the text editor. The link should be something like https://chalmersuniversity.box.com/shared/static/13x9tuuux0gkni0grw6fnhjdtziva4tp.zip. In this example, the preceding part “https://chalmersuniversity.box.com/shared/static” can be considered as “the dummy string” while the remaining part “13x9tuuux0gkni0grw6fnhjdtziva4tp.zip” can be labelled as “the unique string”.
+* **IX-c**. Open `getKEGGModelForOrganism.m` file and locate the part with `hmmOptions` and `hmmLinks`. Modify `hmmOptions` array values to `euk100_keggXX`, etc. Then update `hmmLinks` with “the unique strings” to each training set correspondingly (in the same order as it appears in `hmmOptions`). The last step is to change “the dummy string”. Therefore locate the line using `websave` function and replacing the existing string with a new one. This line should be just several lines below than `hmmLinks` and `hmmOptions`. Do not forget to save the changes in the modified function.
 * **IX-d**. Test the functionality for downloading pre-trained HMM sets:
     ```matlab
     euk100=getKEGGModelForOrganism('sce','sce.fa','euk100_keggXX');
