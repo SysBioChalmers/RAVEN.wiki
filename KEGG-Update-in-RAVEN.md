@@ -54,7 +54,7 @@ This is the step-by-step protocol for RAVEN developers to update the KEGG databa
 * **II-a**. Install the latest RAVEN version and its dependencies using the [instructions online](https://github.com/SysBioChalmers/RAVEN/wiki/Installation#installation). Download RAVEN to the local machine using [`GitHub Desktop`](https://desktop.github.com/), [`GitKraken`](https://www.gitkraken.com/) or simply [`Git`](https://git-scm.com/downloads) in `Terminal`.
 * **II-b**. Make sure, that the writing permissions in RAVEN repository are **allowed** for GitHub user, who is going to commit the changes and create a Pull Request.
 * **II-c**. In the local RAVEN repository, change the current branch from `master` to `devel`.
-* **II-d**. Create a new branch based on `devel` and name it e.g. `fix/keggUpdate`. Then change the current branch to this newly created branch.
+* **II-d**. Create a new branch based on `devel` and name it e.g., `fix/keggUpdate`. Then change the current branch to this newly created branch.
 * **II-e**. Run `checkInstallation` to ensure that RAVEN is working fine.
 
 ## Step III. Compile and Update the External Binaries in RAVEN:
@@ -63,7 +63,7 @@ This is the step-by-step protocol for RAVEN developers to update the KEGG databa
 * **III-a**. Update `MAFFT`: As it is with version 7.427, the developer distributes the standalone _all-in-one packages_ for macOS, Unix and Windows systems:
   * **III-a-i**. Go to the [official `MAFFT` website](https://mafft.cbrc.jp/alignment/software/) and identify the latest available version, which is **simultaneously** available as _all-in-one package_ for macOS, Unix/Linux and Windows. Regarding Unix/Linux, do not consider `rpm`, `deb` versions, but search for _Portable package_ instead. If the newest version is not available for all three systems, use the older version which is available for all three systems. For instance, in August 2019 the newest `MAFFT` version for Windows was 7.429, but since it was not available for the other two systems, the older version 7.427, which was available for all three systems, was considered.
   * **III-a-ii**. Remove all the files from `RAVENdir/software/mafft` directory.
-  * **III-a-iii**. Download the three `MAFFT` _all-in-one_/_portable_ _packages_ identified in **Step III-a-i**. Also, download the license file (e.g. version 7.427 has a BSD license). Place all the download files in `RAVENdir/software/mafft` directory.
+  * **III-a-iii**. Download the three `MAFFT` _all-in-one_/_portable_ _packages_ identified in **Step III-a-i**. Also, download the license file (e.g., version 7.427 has a BSD license). Place all the download files in `RAVENdir/software/mafft` directory.
   * **III-a-iv**. Extract all three downloaded archives. Ensure that all three `MAFFT` executable files, called as `mafft.bat`, are available in the following directories:
     * `RAVENdir/software/mafft/mafft-linux64/mafft.bat`
     * `RAVENdir/software/mafft/mafft-mac/mafft.bat`
@@ -152,9 +152,9 @@ Then make sure that the installed versions are the newest ones as identified in 
     
     Open `Cygwin Terminal` and navigate to `Downloads` directory. Then go inside `CD-HIT source code directory` and compile the code by typing `make`. After the compilation, notice that the new file called `cd-hit.exe` is generated in the existing directory. Copy this file into `cdhit_bin` folder. Thereafter, go inside `HMMER source code directory` and compile the code by typing `./configure` and then `make`. After the compilation, notice that the binary files `hmmbuild.exe` and `hmmsearch.exe` were generated in `src` directory. Copy both files into `hmmer_bin` folder.
 
-    Now it is time to find which `dll` files are required to run these newly created `CD-HIT` and `HMMER` binaries. To find this, one should run each `exe` file as long as Windows gives errors about missing `dll` files. All the missing `dll` files can be found in `Cygwin` installation directory, e.g. `c:\cygwin64\bin`. The missing `dll` files must be copied into the same folder as the corresponding `exe` files. Once all the errors regarding the missing `dll` files are gone for all three binary `exe` files, the job is completed.
+    Now it is time to find which `dll` files are required to run these newly created `CD-HIT` and `HMMER` binaries. To find this, one should run each `exe` file as long as Windows gives errors about missing `dll` files. All the missing `dll` files can be found in `Cygwin` installation directory, e.g., `c:\cygwin64\bin`. The missing `dll` files must be copied into the same folder as the corresponding `exe` files. Once all the errors regarding the missing `dll` files are gone for all three binary `exe` files, the job is completed.
 
-    **NOTE**: One can test the executables in `PowerShell`. Just navigate to the directory where binaries are and type e.g. `./cd-hit`.
+    **NOTE**: One can test the executables in `PowerShell`. Just navigate to the directory where binaries are and type e.g., `./cd-hit`.
 
     Copy the compiled binaries together with the corresponding `DLLs` to `RAVENdir/software/cd-hit` and `RAVENdir/software/hmmer`.
 
@@ -195,7 +195,7 @@ Then make sure that the installed versions are the newest ones as identified in 
 * **VI-f**. Remove all the files from `aligned` directory.
 * **VI-g**. Copy the entire `fasta` folder to `keggUpdate` directory. Then remove all the files from `keggUpdate /euk100_keggXX/fasta`.
 * **VI-h**. Remove `out_euk100_keggXX` directory.
-* **VI-i**. The newly trained HMM set `euk100_keggXX` is finished. Compress it while saving the archive as `euk100_keggXX.zip`. Make sure that the archive does not contain any macOS-specific files (e.g. `.DS_Store`).
+* **VI-i**. The newly trained HMM set `euk100_keggXX` is finished. Compress it while saving the archive as `euk100_keggXX.zip`. Make sure that the archive does not contain any macOS-specific files (e.g., `.DS_Store`).
 * **VI-j**. Since the full set of KEGG `mat` files is generated, commit the changes. Once committing, mark **only** these 5 `mat` files, nothing else!
 
 ## Step VII. Prepare for the Remaining HMM Sets Generation:
@@ -233,7 +233,7 @@ Then make sure that the installed versions are the newest ones as identified in 
   * `prok90_keggXX.zip`
   * `prok50_keggXX.zip`
     
-  Make sure that the archives do not contain any macOS-specific files and directories (e.g. `.DS_Store`, `__MACOSX`).
+  Make sure that the archives do not contain any macOS-specific files and directories (e.g., `.DS_Store`, `__MACOSX`).
 
 ## Step IX. Upload the Newly Trained HMM Sets to Box Sync and Add the Download Links to RAVEN:
 * **IX-a**. In the system taskbar, open the Box Sync application and then click on _Open Box.com_. Proceed with the Chalmers login credentials and observe the personal Box Sync content in a Web Browser. Then navigate to `keggUpdate` directory.
