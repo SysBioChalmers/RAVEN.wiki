@@ -73,7 +73,7 @@ This is the step-by-step protocol for RAVEN developers to update the KEGG databa
   * **III-a-vii**. Commit the changes through 5 commits: three commits for each operating system, one commit for the license file and one commit for the version change in `RAVENdir/software/versions.txt`.
 * **III-b**. Update `CD-HIT` and `HMMER`:
   * **III-b-i**. Go to the official [`CD-HIT`](http://weizhongli-lab.org/cd-hit/) and [`HMMER`](http://hmmer.org/) websites and identify their corresponding latest versions.
-  * **III-b-ii**. Remove all the files from `RAVENdir/software/cd-hit` and `RAVENdir/software/hmmer directories`.
+  * **III-b-ii**. Remove all the files from `RAVENdir/software/cd-hit` and `RAVENdir/software/hmmer` directories.
   * **III-b-iii**. In macOS, try to install `CD-HIT` and `HMMER` using [`Homebrew`](https://brew.sh/) in `Terminal`:
     ```Terminal
     brew tap brewsci/bio
