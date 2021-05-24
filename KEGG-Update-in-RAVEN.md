@@ -1,4 +1,4 @@
-# The Developer Protocol for KEGG Update in The RAVEN Toolbox
+# The Developer’s Protocol for Updating KEGG and External Software
 
 This is the step-by-step protocol for RAVEN developers to update the KEGG database which comes bundled with The RAVEN Toolbox 2. Since the database is updated from KEGG FTP dump files, it is necessary to have [KEGG FTP Subscription](https://www.bioinformatics.jp/en/keggftp.html). The protocol includes a detailed overview of how to generate a new KEGG database and KEGG Orthology (KO) specific Hidden Markov Model (HMM) sets from KEGG FTP content. In addition, the key KEGG FTP dump files are saved for later use, so the user can always completely re-run the full KEGG update for RAVEN using these files. This is helpful once the major inconsistencies are found in KEGG `mat` files or HMM sets, just in case.
 
@@ -10,7 +10,7 @@ This is the step-by-step protocol for RAVEN developers to update the KEGG databa
 
 ## Step I. Download and Pre-Process KEGG FTP Files:
 * **I-a**. Go to https://www.genome.jp/kegg/docs/relnote.html and find the latest KEGG Release number.
-* **I-b**. Create the following nested structure of directories somewhere in the personal Box Sync: `keggUpdate/euk100_keggXX/keggdb`. In this protocol, `XX` indicates the release number. Use the number identified in **Step I-a** here. It is sufficient to include the major release number, e.g. 88.
+* **I-b**. Create the following nested structure of directories somewhere in the personal Box Sync: `keggUpdate/euk100_keggXX/keggdb`. In this protocol, `XX` indicates the release number. Use the number identified in **Step I-a** here. It is sufficient to include the major release number, e.g., 88.
 * **I-c**. Log in to KEGG FTP via `ftp.bioinformatics.jp` using SysBio or personal credentials. It is strongly recommended to use FTP client software like [FileZilla](https://filezilla-project.org/) as several files to be downloaded are large.
 * **I-d**. Download all the source files to `keggdb` directory from the following locations in KEGG FTP:
   * `/kegg/ligand/reaction.tar.gz`
@@ -50,11 +50,11 @@ This is the step-by-step protocol for RAVEN developers to update the KEGG databa
   * `reaction.lst`
   * `taxonomy`
 
-## Step II. Install The RAVEN Toolbox:
+## Step II. Install the RAVEN Toolbox:
 * **II-a**. Install the latest RAVEN version and its dependencies using the [instructions online](https://github.com/SysBioChalmers/RAVEN/wiki/Installation#installation). Download RAVEN to the local machine using [`GitHub Desktop`](https://desktop.github.com/), [`GitKraken`](https://www.gitkraken.com/) or simply [`Git`](https://git-scm.com/downloads) in `Terminal`.
 * **II-b**. Make sure, that the writing permissions in RAVEN repository are **allowed** for GitHub user, who is going to commit the changes and create a Pull Request.
 * **II-c**. In the local RAVEN repository, change the current branch from `master` to `devel`.
-* **II-d**. Create a new branch based on devel and name it e.g. `fix/keggUpdate`. Then change the current branch to this newly created branch.
+* **II-d**. Create a new branch based on `devel` and name it e.g. `fix/keggUpdate`. Then change the current branch to this newly created branch.
 * **II-e**. Run `checkInstallation` to ensure that RAVEN is working fine.
 
 ## Step III. Compile and Update the External Binaries in RAVEN:
