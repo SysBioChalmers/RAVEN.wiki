@@ -1,6 +1,6 @@
 # The Developer’s Protocol for Updating KEGG and External Software
 
-This is the step-by-step protocol for RAVEN developers to update the KEGG database which comes bundled with The RAVEN Toolbox 2. Since the database is updated from KEGG FTP dump files, it is necessary to have [KEGG FTP Subscription](https://www.bioinformatics.jp/en/keggftp.html). The protocol includes a detailed overview of how to generate a new KEGG database and KEGG Orthology (KO) specific Hidden Markov Model (HMM) sets from KEGG FTP content. In addition, the key KEGG FTP dump files are saved for later use, so the user can always completely re-run the full KEGG update for RAVEN using these files. This is helpful once the major inconsistencies are found in KEGG `mat` files or HMM sets, just in case.
+This is the step-by-step protocol for developers to update the KEGG database which comes bundled with The RAVEN Toolbox 2. Since the database is updated from KEGG FTP dump files, it is necessary to have [KEGG FTP Subscription](https://www.bioinformatics.jp/en/keggftp.html). The protocol includes a detailed overview of how to generate a new KEGG database and KEGG Orthology (KO) specific Hidden Markov Model (HMM) sets from KEGG FTP content. In addition, the key KEGG FTP dump files are saved for later use, so the user can always completely re-run the full KEGG update for RAVEN using these files. This is helpful once the major inconsistencies are found in KEGG `mat` files or HMM sets, just in case.
 
 **NOTE**: The single users who only aim to reconstruct a model from KEGG FTP dump files, should use [this guide](https://github.com/SysBioChalmers/RAVEN/wiki/de-novo-Generate-Hidden-Markov-Models#de-novo-generate-hidden-markov-models) instead.
 
@@ -11,7 +11,7 @@ This is the step-by-step protocol for RAVEN developers to update the KEGG databa
 ## Step I. Download and Pre-Process KEGG FTP Files:
 * **I-a**. Go to https://www.genome.jp/kegg/docs/relnote.html and find the latest KEGG Release number.
 * **I-b**. Create the following nested structure of directories somewhere in the personal Box Sync: `keggUpdate/euk100_keggXX/keggdb`. In this protocol, `XX` indicates the release number. Use the number identified in **Step I-a** here. It is sufficient to include the major release number, e.g., 88.
-* **I-c**. Log in to KEGG FTP via `ftp.bioinformatics.jp` using SysBio or personal credentials. It is strongly recommended to use FTP client software like [FileZilla](https://filezilla-project.org/) as several files to be downloaded are large.
+* **I-c**. Log in to KEGG FTP via `ftp.bioinformatics.jp` using SysBio or personal credentials. It is strongly recommended to use FTP client software like [`FileZilla`](https://filezilla-project.org/) as several files to be downloaded are large.
 * **I-d**. Download all the source files to `keggdb` directory from the following locations in KEGG FTP:
   * `/kegg/ligand/reaction.tar.gz`
   * `/kegg/ligand/compound.tar.gz`
@@ -137,7 +137,7 @@ Then make sure that the installed versions are the newest ones as identified in 
     cp `which hmmbuild` RAVENdir/software/hmmer/hmmbuild
     cp `which hmmsearch` RAVENdir/software/hmmer/hmmsearch
     ```
-  * **III-b-v**. In Windows, the only available option to install `CD-HIT` and `HMMER` is through the manual binaries compilation. We do it in `Cygwin` (64-bit version). Even if `Cygwin` is already installed on the computer, download the [`Cygwin` installer](https://www.cygwin.com/) again and select the following packages during installation:
+  * **III-b-v**. In Windows, the only available option to install `CD-HIT` and `HMMER` is through the manual binaries' compilation. We do it in `Cygwin` (64-bit version). Even if `Cygwin` is already installed on the computer, download the [`Cygwin` installer](https://www.cygwin.com/) again and select the following packages during installation:
     * gcc-g++ : - GNU Compiler Collection (c++)
     * openssh : the openssh server and client programs
     * make : the gnu version of the make utility
