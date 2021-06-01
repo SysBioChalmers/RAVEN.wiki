@@ -177,7 +177,7 @@ Then make sure that the installed versions are the newest ones as identified in 
 * **V-c**. Set `keggUpdate` as the Current Folder in MATLAB.
 * **V-d**. Re-generate `mat` files from the pre-processed KEGG FTP files. This can be done by generating the draft GEM for _Saccharomyces cerevisiae_. Here we do not provide _S. cerevisiae_ proteome and instead just asking to fetch all the KEGG reactions associated with _S. cerevisiae_ three-letter code:
     ```matlab
-    model = getKEGGModelForOrganism(‘sce’);
+    model = getKEGGModelForOrganism('sce');
     ```
     The reconstruction should take around 1 hour to complete. It is okay that `keggPhylDist.mat` is not generated, since it will be produced in the later steps.
 * **V-e**. Create a directory, called `KEGG FTP dump files` inside `keggUpdate`. Then move the 6 pre-processed files (copied during **Step V-b**) from `kegg` to this directory. To save computer memory, these files can be compressed into a `zip` archive.
