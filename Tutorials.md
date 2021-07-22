@@ -15,10 +15,4 @@ The following tutorials are available:
 | Tutorial 5 | `tutorial5` | Show how to _de novo_ generate a draft GEM from KEGG, based on protein sequences in a FASTA file, and doing some functionality checks on the model. |
 | Tutorial 6 | `tutorial6` | Show how to _de novo_ generate a combined draft GEM from KEGG and MetaCyc. Shows the case study for bacterium _Streptomyces coelicolor_ together with additional curation steps |
 
-
-
-Coming soon:
-
-|  Tutorial  | Script Name | Brief Description |
-|:----------:|:---------------:|:---------:|
-| Tutorial 7 | `n/a` | Soon-to-be-released book chapter that details a protocol where protein homology is used to generate a draft GEM using a functional GEM from another species as a template. For early access, please contact [@edkerk](https://github.com/edkerk). |
+In addition, a book chapter is available from [bioRxiv](https://doi.org/10.1101/2021.06.18.448943), which details a protocol where protein homology is used to generate a draft GEM using a functional GEM from another species as a template. It comes with its own [GitHub repository](https://github.com/SysBioChalmers/hanpo-GEM).
