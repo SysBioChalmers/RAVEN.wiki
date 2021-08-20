@@ -21,9 +21,12 @@ git clone --depth=1 https://github.com/SysBioChalmers/RAVEN.git
 Once extracted, ensure that all other software dependencies (e.g. libSBML, Gurobi) are installed (see above for [list](#dependencies), below for [instructions](#libSBML). Then, open MATLAB and run the following command:
 ```matlab
 cd('[location]/RAVEN/installation'))
+addRavenToUserPath
 checkInstallation
 ```
 where ```[location]``` is the directory where you installed RAVEN.
+
+You should restart MATLAB after running `addRavenToUserPath` command so that updated `startup.m` is active.
 
 This function checks the functionality for libSBML MATLAB API and solver software. It automatically recognises which solvers are installed and sets the first functional solver as the default RAVEN solver. The default RAVEN solver can be changed any time by typing in Matlab:
 
