@@ -35,18 +35,18 @@ A more detailed explanation or comments can be left in the commit description.
 * Do some testing to ensure that the new binaries are working correctly. Upon successful tests, create a Pull Request to the `devel` branch.
 
 ### Pull Requests
-* No changes should be directly committed to the `master` or `devel` branches. Commits are made to side branches, after which pull requests are made for merging with `master` or `devel`.
+* No changes should be directly committed to the `main` or `devel` branches. Commits are made to side branches, after which pull requests are made for merging with `main` or `devel`.
 * The person making the pull request and the one accepting the merge _cannot_ be the same person.
 * Typically, wait a few days before merging, to allow for other developers to inspect the pull request.
-* A merge with the master branch invokes a new release (see [versioning](#versioning)).
+* A merge with the mainbranch invokes a new release (see [versioning](#versioning)).
 
 ### Versioning
-RAVEN Toolbox follows [semantic versioning](https://semver.org/). After each successful Pull Request (PR) to `master`, the `version.txt` file should be updated in a separate PR. When this PR is merged, a new [release](https://github.com/SysBioChalmers/RAVEN/releases) should be specified, with a list detailing the most significant changes since the previous release.
+RAVEN Toolbox follows [semantic versioning](https://semver.org/). After each successful Pull Request (PR) to `main`, the `version.txt` file should be updated in a separate PR. When this PR is merged, a new [release](https://github.com/SysBioChalmers/RAVEN/releases) should be specified, with a list detailing the most significant changes since the previous release.
 
-Ensure that the documentation is also updated (in `devel`) before creating a PR to `master`. It can be updated by running `updateDocumentation()`.
+Ensure that the documentation is also updated (in `devel`) before creating a PR to `main`. It can be updated by running `updateDocumentation()`.
 
 ### Categorize Releases
-* PRs pushed into `master` should be patch releases by default.
+* PRs pushed into `main` should be patch releases by default.
 * Developers who push PRs to `devel` may propose target release categories (e.g. minor or patch) that can be commented on and discussed by reviewers and other developers.
 * As a result of the above step, minor releases hopefully can be determined.
 * To help the process of categorizing releases, some conditions are suggested qualification for minor releases:
