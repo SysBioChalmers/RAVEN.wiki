@@ -53,7 +53,7 @@ This is the step-by-step protocol for developers to update the KEGG database whi
 ## Step II. Install the RAVEN Toolbox:
 * **II-a**. Install the latest RAVEN version and its dependencies using the [instructions online](https://github.com/SysBioChalmers/RAVEN/wiki/Installation#installation). Download RAVEN to the local machine using [`GitHub Desktop`](https://desktop.github.com/), [`GitKraken`](https://www.gitkraken.com/) or simply [`Git`](https://git-scm.com/downloads) in `Terminal`.
 * **II-b**. Make sure, that the writing permissions in RAVEN repository are **allowed** for GitHub user, who is going to commit the changes and create a Pull Request.
-* **II-c**. In the local RAVEN repository, change the current branch from `master` to `devel`.
+* **II-c**. In the local RAVEN repository, change the current branch from `main` to `devel`.
 * **II-d**. Create a new branch based on `devel` and name it e.g., `fix/keggUpdate`. Then change the current branch to this newly created branch.
 * **II-e**. Run `checkInstallation` to ensure that RAVEN is working fine.
 
