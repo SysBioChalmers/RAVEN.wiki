@@ -171,6 +171,8 @@ Then make sure that the installed versions are the newest ones as identified in 
 
 **NOTE**: The increased requirement for Java Heap Memory is currently the only restriction that prevents running KEGG database update in the cluster. The cluster may be used to update the KEGG database as soon as one finds how to increase Java Heap Size for MATLAB in the cluster.
 
+* **IV-b**. Make sure that you do **not** have COBRA Toolbox in the MATLAB path, to avoid issues where files have identical names.
+
 ## Step V. Update KEGG Database in RAVEN:
 * **V-a**. Go to the RAVEN installation directory, then navigate to `external` and `kegg` sub-directories and remove the existing KEGG database from RAVEN by removing all the 5 files in `mat` format.
 * **V-b**. Move 6 pre-processed files obtained during **Step I** (excluding `genes.pep` and `taxonomy`) into `kegg` directory.
