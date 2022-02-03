@@ -7,7 +7,7 @@
 * A solver for linear programming:
   * Preferred: [Gurobi Optimizer](http://www.gurobi.com/downloads/gurobi-optimizer) (version 7.5 or higher), academic license is available [here](https://www.gurobi.com/downloads/end-user-license-agreement-academic/)
   * If the user has [the COBRA Toolbox](https://github.com/opencobra/cobratoolbox) installed, it is possible to use the default COBRA solver (the one which is set by _changeCobraSolver_)
-
+* When MATLAB is run on Windows it is required to have Windows Subsystem for Linux installed to be able to train HMMs based on a KEGG FTP-dump.
 
 ### Installation Instructions
 #### The RAVEN Toolbox
@@ -36,7 +36,9 @@ setRavenSolver('solverName')
 
 Available solver names are ```gurobi``` and ```cobra```.
 
-The function _checkInstallation_ also checks the consistency of external binary programs. If these binaries are broken, they need to be re-compiled from their corresponding source codes. See the documentation for the corresponding software for more details.
+The function _checkInstallation_ also checks the consistency of external binary programs (BLAST+, DIAMOND, HMMER). If these binaries are broken, they need to be re-compiled from their corresponding source codes. See the documentation for the corresponding software for more details.
+
+Note: If you plan to train HMMs based on a KEGG FTP-dump, you should run `checkInstallation(true)` to also check that the CD-HIT and MAFFT binaries are functional. If you run MATLAB on Windows, you should have Windows Subsystem for Linux installed.
 
 #### libSBML
 1. Download libSBML from the link [above](#dependencies) and install to your favourite directory.
