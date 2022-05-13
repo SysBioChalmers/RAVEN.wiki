@@ -1,69 +1,50 @@
-## Installation
-### Required Software
-* A functional [MATLAB](mathworks.com/products/matlab.html) installation (version 2016b or later)
+# Required software
+* A functional [MATLAB](https://mathworks.com/products/matlab.html) installation (version 2016b or later).
+* Recommended: [Gurobi](#gurobi) as alternative [solver](#solvers).
+* Optional: [COBRA Toolbox](#cobra-toolbox) for more simulation functions.
+* Development: if new HMMs are to be trained from a KEGG FTP-dump on a Windows PC, it is required to have Windows Subsystem for Linux installed.
 
-### Dependencies
-* [libSBML MATLAB API](https://sourceforge.net/projects/sbml/files/libsbml/5.18.0/stable/MATLAB%20interface/) (version 5.18 is recommended), which is utilised for importing and exporting GEMs in SBML format. Note: not needed if [the COBRA Toolbox](https://github.com/opencobra/cobratoolbox) is installed
-* A solver for linear programming:
-  * Preferred: [Gurobi Optimizer](http://www.gurobi.com/downloads/gurobi-optimizer) (version 7.5 or higher), academic license is available [here](https://www.gurobi.com/downloads/end-user-license-agreement-academic/)
-  * If the user has [the COBRA Toolbox](https://github.com/opencobra/cobratoolbox) installed, it is possible to use the default COBRA solver (the one which is set by _changeCobraSolver_)
-* When MATLAB is run on Windows it is required to have Windows Subsystem for Linux installed to be able to train HMMs based on a KEGG FTP-dump.
-
-### Installation Instructions
-#### The RAVEN Toolbox
-Obtain the RAVEN Toolbox in one of the following ways:
+# Installation instructions
+## Obtain RAVEN Toolbox
+Use one of the two following ways to obtain RAVEN Toolbox:
+### Advanced
+* This approach is recommended, but requires `git` to be installed.
 * In Terminal/Command Prompt, navigate to the desired installation directory and run the following Git command:
 ```bash
 git clone --depth=1 https://github.com/SysBioChalmers/RAVEN.git
-```
-* Alternatively, download the latest [release](https://github.com/SysBioChalmers/RAVEN/releases) of the RAVEN Toolbox and extract it to your favourite directory.
+``` 
+### Simple
+* Download the latest [release](https://github.com/SysBioChalmers/RAVEN/releases) of the RAVEN Toolbox.
+* Extract the ZIP file to your favourite directory.
+* When updating RAVEN, first delete the existing RAVEN folder before extracting a new release.
 
-Once extracted, ensure that all other software dependencies (e.g. libSBML, Gurobi) are installed (see above for [list](#dependencies), below for [instructions](#libSBML). Then, open MATLAB and run the following command:
+## Install RAVEN in MATLAB
+* Once [cloned](#advanced) or [extracted](#simple), open MATLAB and run the following command, where `[location]` is the directory where you installed RAVEN:
 ```matlab
 cd('[location]/RAVEN/installation'))
-addRavenToUserPath
 checkInstallation
 ```
-where ```[location]``` is the directory where you installed RAVEN.
+* `checkInstallation` installs and tests general functioning of RAVEN. It recognises which solvers are installed and sets the default [solver](#solvers) (if possible `gurobi`, otherwise `glpk`).
+* The default RAVEN solver can be changed any time with: `setRavenSolver('solverName')`, where `'solverName'` can be either `'gurobi'`, `'glpk'` or `'cobra'`.
+* `checkInstallation` also tests various programs that are distributed with RAVEN (BLAST+, DIAMOND, HMMER). Correct functioning of these programs generally are required for making models from homology (BLAST+, DIAMOND) or making models from KEGG (HMMER). If the tests of these programs fail, they need to be re-compiled from their corresponding source codes. See the documentation for the corresponding software for more details.
+* If you plan to train HMMs based on a KEGG FTP-dump (which is rarely done, as we already distribute these for you), you should run `checkInstallation(true)` to also test the CD-HIT and MAFFT binaries. If you run MATLAB on Windows, you should have Windows Subsystem for Linux installed.
 
-You should restart MATLAB after running `addRavenToUserPath` command so that updated `startup.m` is active.
+# Optional software
+## Solvers
+* The open-source [GLPK](https://www.gnu.org/software/glpk/) solver is already distributed with RAVEN. This works well for solving LPs (e.g. "standard" flux balance analysis), but is not well-suited to solve MILP (e.g. with `fillGaps` or `tINIT`).
+* Alternatively, especially for solving MILPs, you can install [Gurobi Optimizer](http://www.gurobi.com/downloads/gurobi-optimizer) (version 7.5 or higher), for which an academic license is available [here](https://www.gurobi.com/downloads/end-user-license-agreement-academic/).
+* If the user has [the COBRA Toolbox](https://github.com/opencobra/cobratoolbox) [installed](#cobra-toolbox), one can use the default COBRA solver (set be `changeCobraSolver`).
 
-This function checks the functionality for libSBML MATLAB API and solver software. It automatically recognises which solvers are installed and sets the first functional solver as the default RAVEN solver. The default RAVEN solver can be changed any time by typing in Matlab:
+### Gurobi
+* [Download](https://www.gurobi.com/products/gurobi-optimizer/) and install Gurobi to your favourite location.
+*  Make sure you obtained a [license](https://www.gurobi.com/downloads/end-user-license-agreement-academic/) following instructions for [Windows](https://www.gurobi.com/documentation/9.5/quickstart_windows/retrieving_and_setting_up_.html), [Mac](https://www.gurobi.com/documentation/9.5/quickstart_mac/retrieving_and_setting_up_.html) or [Unix](https://www.gurobi.com/documentation/9.5/quickstart_linux/retrieving_and_setting_up_.html).
+*  To install Gurobi in MATLAB, follow the instructions for [Windows](https://www.gurobi.com/documentation/9.5/quickstart_windows/matlab_setting_up_grb_for_.html), [Mac](https://www.gurobi.com/documentation/9.5/quickstart_mac/matlab_setting_up_grb_for_.html) or [Unix](https://www.gurobi.com/documentation/9.5/quickstart_linux/matlab_setting_up_grb_for_.html).
+*  Make sure that MATLAB remembers the Gurobi installation for next time, by running `savepath`.
 
-```matlab
-setRavenSolver('solverName')
-```
-
-Available solver names are ```gurobi``` and ```cobra```.
-
-The function _checkInstallation_ also checks the consistency of external binary programs (BLAST+, DIAMOND, HMMER). If these binaries are broken, they need to be re-compiled from their corresponding source codes. See the documentation for the corresponding software for more details.
-
-Note: If you plan to train HMMs based on a KEGG FTP-dump, you should run `checkInstallation(true)` to also check that the CD-HIT and MAFFT binaries are functional. If you run MATLAB on Windows, you should have Windows Subsystem for Linux installed.
-
-#### libSBML
-1. Download libSBML from the link [above](#dependencies) and install to your favourite directory.
-2. In MATLAB, run the following command:
-
-```matlab
-addpath('[location]/libSBML-5.x.0-matlab')
-savepath
-```
-
-where ```[location]``` is where you installed libSBML and ```5.x.0``` is your libSBML version.
-
-#### Gurobi
-1. Download from the link [above](#dependencies) and install Gurobi to your favourite location.
-2. Make sure you obtained a [license](https://www.gurobi.com/downloads/end-user-license-agreement-academic/) following instructions for [Windows](https://www.gurobi.com/documentation/7.5/quickstart_windows/retrieving_and_setting_up_.html), [Mac](https://www.gurobi.com/documentation/7.5/quickstart_mac/retrieving_and_setting_up_.html) or [Unix](https://www.gurobi.com/documentation/7.5/quickstart_linux/retrieving_and_setting_up_.html).
-3. To install Gurobi in MATLAB, follow the instructions for [Windows](https://www.gurobi.com/documentation/7.5/quickstart_windows/matlab_setting_up_gurobi_f.html), [Mac](https://www.gurobi.com/documentation/7.5/quickstart_mac/matlab_setting_up_gurobi_f.html) or [Unix](https://www.gurobi.com/documentation/7.5/matlab_setting_up_gurobi_f.html).
-4. Make sure that MATLAB remembers the Gurobi installation for next time, by running the following command: 
-
-```matlab
-savepath
-```
-
-#### The COBRA Toolbox
-1. To gain access to functions from the COBRA Toolbox, follow installation instructions provided [here](https://opencobra.github.io/cobratoolbox/latest/installation.html).
-2. To use COBRA-specified solvers (e.g. open-source GLPK solver), configure COBRA and RAVEN with the following commands:
+## COBRA Toolbox
+*  To gain access to functions from the COBRA Toolbox, follow installation instructions provided [here](https://opencobra.github.io/cobratoolbox/latest/installation.html).
+*  To use COBRA-specific functions on a model, you are advised to first change the model into COBRA-format, using `modelCobra=ravenCobraWrapper(model)`.
+*  To use COBRA-specified solvers (e.g. open-source GLPK solver), configure COBRA and RAVEN with the following commands:
 
 ```matlab
 changeCobraSolver('glpk')
