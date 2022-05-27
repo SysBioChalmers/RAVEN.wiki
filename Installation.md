@@ -35,11 +35,17 @@ git clone --depth=1 https://github.com/SysBioChalmers/RAVEN.git
 * Follow the [Install RAVEN in MATLAB](#install-raven-in-matlab) instructions below.
 
 ## Install RAVEN in MATLAB
-* Once [cloned](#advanced) or [extracted](#simple), open MATLAB and run the following command, where `[location]` is the directory where you installed RAVEN:
+* If RAVEN was obtained via MATLAB Add-Ons Explorer (the "[simplest](#simplest)" approach), directly run in MATLAB:
+```matlab
+checkInstallation
+```
+* If RAVEN was cloned (the "[advanced](#advanced)" approach) or downloaded (the "[simpler](#simpler)" approach), first open MATLAB and run the following command, where `[location]` is the directory where the RAVEN files can be found:
 ```matlab
 cd('[location]/RAVEN/installation'))
 checkInstallation
 ```
+  
+  
 * `checkInstallation` installs and tests general functioning of RAVEN. It recognises which solvers are installed and sets the default [solver](#solvers) (if possible `gurobi`, otherwise `glpk`).
 * The default RAVEN solver can be changed any time with: `setRavenSolver('solverName')`, where `'solverName'` can be either `'gurobi'`, `'glpk'` or `'cobra'`.
 * `checkInstallation` also tests various programs that are distributed with RAVEN (BLAST+, DIAMOND, HMMER). Correct functioning of these programs generally are required for making models from homology (BLAST+, DIAMOND) or making models from KEGG (HMMER). If the tests of these programs fail, they need to be re-compiled from their corresponding source codes. See the documentation for the corresponding software for more details.
