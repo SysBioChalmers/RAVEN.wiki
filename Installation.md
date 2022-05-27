@@ -6,7 +6,8 @@
 
 # Installation instructions
 ## Obtain RAVEN Toolbox
-Use one of the two following ways to obtain RAVEN Toolbox:
+Use one of the three following ways to obtain RAVEN Toolbox: [advanced](#advanced) / [simpler](#simpler) / [simplest](#simplest)  
+
 ### Advanced
 * This approach is recommended, but requires `git` to be installed.
 * In Terminal/Command Prompt, navigate to the desired installation directory and run the following Git command:
@@ -15,7 +16,7 @@ git clone --depth=1 https://github.com/SysBioChalmers/RAVEN.git
 ```
 * Follow the [Install RAVEN in MATLAB](#install-raven-in-matlab) instructions below.
 
-### Simple
+### Simpler
 * Download the latest [release](https://github.com/SysBioChalmers/RAVEN/releases) of the RAVEN Toolbox.
 * Extract the ZIP file to your favourite directory.
 * Follow the [Install RAVEN in MATLAB](#install-raven-in-matlab) instructions below.
@@ -27,6 +28,11 @@ git clone --depth=1 https://github.com/SysBioChalmers/RAVEN.git
 > * Download the latest [release](https://github.com/SysBioChalmers/RAVEN/releases) of the RAVEN Toolbox.
 > * Extract the ZIP file to your favourite directory.
 > * Follow the [Install RAVEN in MATLAB](#install-raven-in-matlab) instructions below.
+
+### Simplest
+* Open [Add-Ons Explorer](https://se.mathworks.com/help/matlab/matlab_env/get-add-ons.html) in MATLAB: in the Home tab and the Environment section, click the Add-Ons icon.
+* Search for `RAVEN Toolbox` and click `Add` -> `Add to MATLAB`.
+* Follow the [Install RAVEN in MATLAB](#install-raven-in-matlab) instructions below.
 
 ## Install RAVEN in MATLAB
 * Once [cloned](#advanced) or [extracted](#simple), open MATLAB and run the following command, where `[location]` is the directory where you installed RAVEN:
