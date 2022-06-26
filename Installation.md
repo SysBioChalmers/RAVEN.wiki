@@ -65,6 +65,7 @@ checkInstallation
 ### Gurobi
 * [Download](https://www.gurobi.com/products/gurobi-optimizer/) and install Gurobi to your favourite location.
 *  Make sure you obtained a [license](https://www.gurobi.com/downloads/end-user-license-agreement-academic/) following instructions for [Windows](https://www.gurobi.com/documentation/9.5/quickstart_windows/retrieving_and_setting_up_.html), [Mac](https://www.gurobi.com/documentation/9.5/quickstart_mac/retrieving_and_setting_up_.html) or [Unix](https://www.gurobi.com/documentation/9.5/quickstart_linux/retrieving_and_setting_up_.html).
+*  Pay attention at what location the license file is stored, the default location is [recommended](https://support.gurobi.com/hc/en-us/articles/360013417211-Where-do-I-place-the-Gurobi-license-file-gurobi-lic-).
 *  To install Gurobi in MATLAB, follow the instructions for [Windows](https://www.gurobi.com/documentation/9.5/quickstart_windows/matlab_setting_up_grb_for_.html), [Mac](https://www.gurobi.com/documentation/9.5/quickstart_mac/matlab_setting_up_grb_for_.html) or [Unix](https://www.gurobi.com/documentation/9.5/quickstart_linux/matlab_setting_up_grb_for_.html).
 *  Make sure that MATLAB remembers the Gurobi installation for next time, by running `savepath`.
 
