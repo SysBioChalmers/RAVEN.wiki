@@ -10,7 +10,7 @@ This is the step-by-step protocol for developers to update the KEGG database whi
 
 ## Step I. Download and Pre-Process KEGG FTP Files:
 * **I-a**. Go to https://www.genome.jp/kegg/docs/relnote.html and find the latest KEGG Release number.
-* **I-b**. Create the following nested structure of directories somewhere in the personal Box Sync: `keggUpdate/euk100_keggXX/keggdb`. In this protocol, `XX` indicates the release number. Use the number identified in **Step I-a** here. It is sufficient to include the major release number, e.g., 88.
+* **I-b**. Create the following nested structure of directories somewhere in the personal Box Sync: `keggUpdate/euk90_keggXX/keggdb`. In this protocol, `XX` indicates the release number. Use the number identified in **Step I-a** here. It is sufficient to include the major release number, e.g., 88.
 * **I-c**. Log in to KEGG FTP via `ftp.bioinformatics.jp` using SysBio or personal credentials. It is strongly recommended to use FTP client software like [`FileZilla`](https://filezilla-project.org/) as several files to be downloaded are large.
 * **I-d**. Download all the source files to `keggdb` directory from the following locations in KEGG FTP:
   * `/kegg/ligand/reaction.tar.gz`
@@ -176,7 +176,7 @@ Then make sure that the installed versions are the newest ones as identified in 
 ## Step V. Update KEGG Database in RAVEN:
 * **V-a**. Go to the RAVEN installation directory, then navigate to `external` and `kegg` sub-directories and remove the existing KEGG database from RAVEN by removing all the 5 files in `mat` format.
 * **V-b**. Move 6 pre-processed files obtained during **Step I** (excluding `genes.pep` and `taxonomy`) into `kegg` directory.
-* **V-c**. Set `keggUpdate` as the Current Folder in MATLAB.
+* **V-c**. Set `keggUpdate/euk90_keggXX` as the Current Folder in MATLAB.
 * **V-d**. Re-generate `mat` files from the pre-processed KEGG FTP files. This can be done by generating the draft GEM for _Saccharomyces cerevisiae_. Here we do not provide _S. cerevisiae_ proteome and instead just asking to fetch all the KEGG reactions associated with _S. cerevisiae_ three-letter code:
     ```matlab
     model = getKEGGModelForOrganism('sce');
@@ -184,78 +184,59 @@ Then make sure that the installed versions are the newest ones as identified in 
     The reconstruction should take around 1 hour to complete. It is okay that `keggPhylDist.mat` is not generated, since it will be produced in the later steps.
 * **V-e**. Create a directory, called `KEGG FTP dump files` inside `keggUpdate`. Then move the 6 pre-processed files (copied during **Step V-b**) from `kegg` to this directory. To save computer memory, these files can be compressed into a `zip` archive.
 
-## Step VI. Generate the HMM Set `euk100_keggXX`:
+## Step VI. Generate the HMM Set `euk90_keggXX`:
 * **VI-a**. Go to the RAVEN installation directory, then navigate to `tutorial` and copy `sce.fa` file to `keggUpdate` directory.
 * **VI-b**. Ensure that the Current Folder in MATLAB is `keggUpdate`.
-* **VI-c**. Generate the new HMM set `euk100_keggXX`. Unlike **Step V-d**, here we provide _S. cerevisiae_ proteome, so the new HMM set will be generated along the way:
+* **VI-c**. Generate the new HMM set `euk90_keggXX`. Unlike **Step V-d**, here we provide _S. cerevisiae_ proteome, so the new HMM set will be generated along the way:
     ```matlab
-    euk100=getKEGGModelForOrganism('sce','sce.fa','euk100_keggXX','out_euk100_keggXX',true,true,true,true,10^-50,0.8,0.3,-1,inf,1);
+    euk90=getKEGGModelForOrganism('sce','sce.fa','euk90_keggXX','out_euk90_keggXX',true,true,true,true,10^-50,0.8,0.3,-1,inf,1);
     ```
   Such reconstruction may take up to 5-6 hours. The new file `keggPhylDist.mat` should appear in `kegg` directory.
 * **VI-d**. Delete the file `genes.pep` from `keggdb` directory. This file is no longer necessary since the protein sequences are already pre-processed into KO-specific multi-fasta files in `fasta` directory.
 * **VI-e**. Move the file `taxonomy` from `keggdb` to `KEGG FTP dump files` directory.
 * **VI-f**. Remove all the files from `aligned` directory.
-* **VI-g**. Copy the entire `fasta` folder to `keggUpdate` directory. Then remove all the files from `keggUpdate /euk100_keggXX/fasta`.
-* **VI-h**. Remove `out_euk100_keggXX` directory.
-* **VI-i**. The newly trained HMM set `euk100_keggXX` is finished. Compress it while saving the archive as `euk100_keggXX.zip`. Make sure that the archive does not contain any macOS-specific files (e.g., `.DS_Store`).
+* **VI-g**. Copy the entire `fasta` folder to `keggUpdate` directory. Then remove all the files from `keggUpdate /euk90_keggXX/fasta`.
+* **VI-h**. Remove `out_euk90_keggXX` directory.
+* **VI-i**. The newly trained HMM set `euk90_keggXX` is finished. Compress it while saving the archive as `euk90_keggXX.zip`. Make sure that the archive does not contain any macOS-specific files (e.g., `.DS_Store`).
 * **VI-j**. Since the full set of KEGG `mat` files is generated, commit the changes. Once committing, mark **only** these 5 `mat` files, nothing else!
 
-## Step VII. Prepare for the Remaining HMM Sets Generation:
+## Step VII. Prepare for the Remaining HMM Set Generation:
 * **VII-a**. Create the following directories in `keggUpdate`:
-  * `euk90_keggXX`
-  * `euk50_keggXX`
-  * `prok100_keggXX`
   * `prok90_keggXX`
-  * `prok50_keggXX`
-* **VII-b**. Copy `fasta` folder to the each of these 5 directories.
+* **VII-b**. Copy `fasta` folder to the above directory.
 * **VII-c**. Compress `keggUpdate/fasta` folder as `fasta_keggXX.zip` and move to `KEGG FTP dump files`.
 
 ## Step VIII. Generate the Remaining HMM Sets:
 * **VIII-a**. Ensure that the Current Folder in MATLAB is `keggUpdate`.
 * **VIII-b**. Generate the remaining HMM sets by running the corresponding commands:
     ```matlab
-    euk90=getKEGGModelForOrganism('sce','sce.fa','euk90_keggXX','out_euk90_keggXX',true,true,true,true,10^-50,0.8,0.3,-1,inf,0.9);
-    euk50=getKEGGModelForOrganism('sce','sce.fa','euk50_keggXX','out_euk50_keggXX',true,true,true,true,10^-50,0.8,0.3,-1,inf,0.5);
-    prok100=getKEGGModelForOrganism('eco','sce.fa','prok100_keggXX','out_prok100_keggXX',true,true,true,true,10^-50,0.8,0.3,-1,inf,1);
     prok90=getKEGGModelForOrganism('eco','sce.fa','prok90_keggXX','out_prok90_keggXX',true,true,true,true,10^-50,0.8,0.3,-1,inf,0.9);
-    prok50=getKEGGModelForOrganism('eco','sce.fa','prok50_keggXX','out_prok50_keggXX',true,true,true,true,10^-50,0.8,0.3,-1,inf,0.5);
     ```    
-    **NOTE**: These commands can be executed one by one or in parallel using several MATLAB Instances. It is not recommended to run more than three instances simultaneously.
-* **VIII-c**. In all 5 directories, remove all the files from aligned and fasta sub-directories.
+* **VIII-c**. In the directory, remove all the files from aligned and fasta sub-directories.
 * **VIII-d**. Remove the following directories:
-  * `out_euk90_keggXX`
-  * `out_euk50_keggXX`
-  * `out_prok100_keggXX`
   * `out_prok90_keggXX`
-  * `out_prok50_keggXX`
-* **VIII-e**. The newly trained HMM sets are finished. Compress them to zip format. The following archive files should be created:
-  * `euk90_keggXX.zip`
-  * `euk50_keggXX.zip`
-  * `prok100_keggXX.zip`
+  **VIII-e**. The newly trained HMM sets are finished. Compress them to zip format. The following archive files should be created:
   * `prok90_keggXX.zip`
-  * `prok50_keggXX.zip`
     
   Make sure that the archives do not contain any macOS-specific files and directories (e.g., `.DS_Store`, `__MACOSX`).
 
 ## Step IX. Upload the Newly Trained HMM Sets to Box Sync and Add the Download Links to RAVEN:
-* **IX-a**. In the system taskbar, open the Box Sync application and then click on _Open Box.com_. Proceed with the Chalmers login credentials and observe the personal Box Sync content in a Web Browser. Then navigate to `keggUpdate` directory.
-* **IX-b**. Right-click on `euk100_keggXX.zip` and select _Share_. And then click on the _Enable sharing link_ slider. Repeat the same procedure for the remaining 5 `zip` files, except `fasta_keggXX.zip`. The direct link can be found in the _Link Settings_ section accessible once the link-sharing has been enabled in the previous step. Then copy the random sharing link to the text editor. The link should be something like https://chalmersuniversity.box.com/shared/static/13x9tuuux0gkni0grw6fnhjdtziva4tp.zip. In this example, the preceding part “https://chalmersuniversity.box.com/shared/static” can be considered as “the dummy string” while the remaining part “13x9tuuux0gkni0grw6fnhjdtziva4tp.zip” can be labelled as “the unique string”.
-* **IX-c**. Open `getKEGGModelForOrganism.m` file and locate the part with `hmmOptions` and `hmmLinks`. Modify `hmmOptions` array values to `euk100_keggXX`, etc. Then update `hmmLinks` with “the unique strings” to each training set correspondingly (in the same order as it appears in `hmmOptions`). The last step is to change “the dummy string”. Therefore, locate the line using `websave` function and replacing the existing string with a new one. This line should be just several lines below than `hmmLinks` and `hmmOptions`. Do not forget to save the changes in the modified function.
-* **IX-d**. Test the functionality for downloading pre-trained HMM sets:
-    ```matlab
-    euk100=getKEGGModelForOrganism('sce','sce.fa','euk100_keggXX');
-    euk90=getKEGGModelForOrganism('sce','sce.fa','euk90_keggXX');
-    euk50=getKEGGModelForOrganism('sce','sce.fa','euk50_keggXX');
-    prok100=getKEGGModelForOrganism('eco','sce.fa','prok100_keggXX');
-    prok90=getKEGGModelForOrganism('eco','sce.fa','prok90_keggXX');
-    prok50=getKEGGModelForOrganism('eco','sce.fa','prok50_keggXX');
-    ```
-    Ask the colleagues to check the functionality in their machines as well.
-* **IX-e**. If everything works fine, commit the changes done in `getKEGGModelForOrganism`.
+* **IX-a**. Pay attention what will be the **next** RAVEN [release](https://github.com/SysBioChalmers/RAVEN/releases) number, for instance 2.8.0, to which the new KEGG HMM files will be attached. Each new KEGG release justifies a minor version bump (e.g. from 2.7.12 to 2.8.0).
+* **IX-b**. Open `getKEGGModelForOrganism.m` file and locate the part where `websave` attempts to download the HMM ZIP files from GitHub. Update the version number in that link to the release number decided on in IX-a. This line should now read something similar to:
+```matlab
+websave([dataDir,'.zip'],['https://github.com/SysBioChalmers/RAVEN/releases/download/v2.8.0/',hmmOptions{hmmIndex},'.zip']);
+```
+* **IX-c**. Commit the changes done in `getKEGGModelForOrganism.m`.
 
 ## Step X. Fix the Remaining Parts of RAVEN and RAVEN Wiki:
 * **X-a**. Fix all the RAVEN functions which use `getKEGGModelForOrganism`, this includes `tutorial5`, `tutorial6` and likely other functions, which were introduced after [RAVEN v2.2.2](https://github.com/SysBioChalmers/RAVEN/releases/tag/v2.2.2). Then commit the changes to `fix/keggUpdate`.
 * **X-b**. Check [the Wiki in the RAVEN Toolbox repository](https://github.com/SysBioChalmers/RAVEN/wiki) and update the pages reflecting the newest KEGG update. 
 
-## Step XI. Create a Pull Request to `devel`:
+## Step XI. Create a Pull Request to `devel` and `main`:
 * **XI-a**. Create a Pull Request from `fix/keggUpdate` to `devel` branch.
+* **XI-b**. Once the above is merged, make a Pull Request from `devel` to `main` branch.
+
+## Step XII. Make a new RAVEN release and attached ZIPs:
+* **XII-a**. Make a new RAVEN release with the version number decided in IX-a. In the release text, include a mention that the KEGG version has been increased.
+* **XII-b**. On the same page where details of the new release are entered, attach the two ZIP files (`prok90_keggXX.zip` and `euk90_keggXX.zip`) as binaries to the release.
+* **XII-c**. Make the release, the ZIP files can now be downloaded.
