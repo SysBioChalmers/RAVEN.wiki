@@ -43,6 +43,7 @@ In order to successfully run RAVEN functions, the model must contain the fields 
 |  | `name` | Column Cell Array of Strings | The name of MIRIAM prefix | kegg.reaction |  |
 |  | `value` | Column Cell Array of Strings | The ID for particular MIRIAM entry | R01602 |  |
 | `rxnNotes` |  | Column Cell Array of Strings | Notes for each reaction | Was added during manual curation |  |
+| `rxnDeltaG` |  | Column Vector of Doubles | Gibbs free energy under biochemical standard conditions | 0 | Unknown Gibbs free energies must be set as NaN |
 | `rxnReferences` |  | Column Cell Array of Strings | Non-PubMed references for each reaction | Agren et al 2013 | Non-Pubmed references should be written here. PubMed references should be included in rxnMiriams instead |
 | `rxnConfidenceScores` |  | Column Vector of Doubles | Confidence scores for each reaction (5 - best, 1 - worst) | 3 |  |
 | `genes` |  | Column Cell Array of Strings | List of all genes |  |  |
@@ -58,6 +59,7 @@ In order to successfully run RAVEN functions, the model must contain the fields 
 | `metMiriams` |  | Struct | Structure with MIRIAM information about the metabolites |  | If there are multiple miriams, `name` indexes must match `value` indexes |
 |  | `name` | Column Cell Array of Strings | The name of MIRIAM prefix | kegg.compound |  |
 |  | `value` | Column Cell Array of Strings | The ID for particular MIRIAM entry | C00267 |  |
-| `metCharges` |  | Column Vector of Doubles | Charge information for metabolites | 0 | The charge values for metabolites with charge unknown must be set as NaNs |
+| `metCharges` |  | Column Vector of Doubles | Charge information for metabolites | 0 | Unknown charges must be set as NaN |
+| `metDeltaG` |  | Column Vector of Doubles | Gibbs free energy of formation under biochemical standard conditions | 0 | Unknown Gibbs free energies must be set as NaN |
 | `unconstrained` |  | Column Vector of Doubles | Binary vector, positive for exchange (boundary) metabolites | 0 | This field is removed if boundary metabolites are deleted during the model import |
 | `rxnFrom` |  | Column Cell Array of Strings | The name of template model from which particular reaction was taken | iTO977 | This field is needed during the models merging procedure |
