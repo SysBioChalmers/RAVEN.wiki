@@ -65,8 +65,8 @@ RAVEN can function with various solvers. Gurobi is recommended, but other solver
 | Solver | FBA (solveLP) | MILPs (fillGaps, tINIT) | Speed (solveLP) | License | Distributed with RAVEN | Installation | Comments |
 |:------:|:-------------:|:-----------------------:|:---------------:|:-------:|:----------------------:|:------------:|:--------:|
 |  glpk  |     Yes       |          No             |  1x             | Open-source |       Yes          | Not required | Default alternative. | 
-| soplex |     Yes       |         Yes             |  0.5x           | Open-source | Yes (Windows only) | [SCIP Optimization Suite](https://scipopt.org/index.php#download). Location of SoPlex binary should be added to the system PATH. | Solves with "[iterative refinement](https://en.wikipedia.org/wiki/Iterative_refinement)", prevents solution instability due to rounding errors, which can be a concern if fluxes range across many orders of magnitude.
-| gurobi |     Yes       |         Yes             |  4x             | Commercial  |       No           | [Instructions](#gurobi). | Free academic license available. Recommended alternative. | 
+| soplex |     Yes       |         Yes             |  0.33x          | Open-source | Yes (Windows only) | [SCIP Optimization Suite](https://scipopt.org/index.php#download). Location of SoPlex binary should be added to the system PATH. | Solves with "[iterative refinement](https://en.wikipedia.org/wiki/Iterative_refinement)", prevents solution instability due to rounding errors, which can be a concern if fluxes range across many orders of magnitude.
+| gurobi |     Yes       |         Yes             |  4.2x           | Commercial  |       No           | [Instructions](#gurobi). | Free academic license available. Recommended alternative. | 
 | cobra  |     Yes       |          ?              |  ?              |  ?          |       No           | [Instructions](#cobra-toolbox). | Exact details depend which solver was enabled in COBRA Toolbox with `changeCobraSolver`. | 
 
 ### Gurobi
