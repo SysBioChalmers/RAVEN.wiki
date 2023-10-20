@@ -62,13 +62,15 @@ checkInstallation
 ## Solvers
 RAVEN can function with various solvers. Gurobi is recommended, but other solvers might be suitable to fit different requirements:
 
-| Solver | FBA (solveLP) | MILPs (fillGaps, tINIT) | Speed (solveLP) | License | Distributed with RAVEN | Installation | Comments |
-|:------:|:-------------:|:-----------------------:|:---------------:|:-------:|:----------------------:|:------------:|:--------:|
-|  glpk  |     Yes       |          No             |  1x             | Open-source |       Yes          | Not required | Default alternative. | 
-| soplex |     Yes       |         Yes             |  0.33x          | Open-source | Yes (Windows only) | [SCIP Optimization Suite](https://scipopt.org/index.php#download). Location of SoPlex binary should be added to the system PATH. | Solves with "[iterative refinement](https://en.wikipedia.org/wiki/Iterative_refinement)", prevents solution instability due to rounding errors, which can be a concern if fluxes range across many orders of magnitude.
-| gurobi |     Yes       |         Yes             |  4.2x           | Commercial  |       No           | [Instructions](#gurobi). | Free academic license available. Recommended alternative. | 
-| cobra  |     Yes       |          ?              |  ?              |  ?          |       No           | [Instructions](#cobra-toolbox). | Exact details depend which solver was enabled in COBRA Toolbox with `changeCobraSolver`. | 
+| Solver | FBA<sup>1</sup> | MILPs<sup>2</sup>  | Speed<sup>1</sup> | License | Installation | Comments |
+|:-------|:----------------|:-------------------|:------------------|:--------|:-------------|:---------|
+|  glpk  |     Yes         |         No         |  1x               | Open&#x2011;source | RAVEN built-in. | Default alternative. | 
+| soplex |     Yes         |         Yes        |  0.33x            | Open&#x2011;source | Win: RAVEN built-in. Mac/Linux: [SCIP](https://scipopt.org/index.php#download). | Solves with "[iterative refinement](https://en.wikipedia.org/wiki/Iterative_refinement)", prevents solution instability due to rounding errors, which can be a concern if fluxes range across many orders of magnitude.
+| gurobi |     Yes         |         Yes        |  4.2x             | Commercial  | [Instructions](#gurobi). | Free academic license available. Recommended alternative. | 
+| cobra  |     Yes         |          ?         |  ?                |  ?          | [Instructions](#cobra-toolbox). | Exact details depend which solver was enabled in COBRA Toolbox with `changeCobraSolver`. | 
 
+<sup>1</sup> When running `solveLP`.  
+<sup>2</sup> When running `fillGaps` or `tINIT`.
 ### Gurobi
 * [Download](https://www.gurobi.com/products/gurobi-optimizer/) and install Gurobi v7.5+ to your favourite location.
 * Make sure you [retrieve and setup](https://www.gurobi.com/documentation/10.0/quickstart_windows/retrieving_and_setting_up_.html) your Gurobi License. If suitable, [academic license](https://www.gurobi.com/downloads/end-user-license-agreement-academic/) are offered for free.
