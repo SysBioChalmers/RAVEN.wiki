@@ -60,24 +60,29 @@ checkInstallation
 
 # Optional software
 ## Solvers
+RAVEN can function with various solvers. Gurobi is recommended, but other solvers might be suitable to fit different requirements:
+
+| Solver | FBA (solveLP) | MILPs (fillGaps, tINIT) | Relative speed (FBA) | License | Distributed with RAVEN | Installation | Comments |
+|:------:|:-------------:|:-----------------------:|:--------------------:|:-------:|:----------------------:|:------------:|:--------:|
+| gurobi |     Yes       |         Yes             |  3x                  | Commercial  |       No           | [Instructions](#gurobi). | Free academic license available. Recommended alternative. | 
+|  glpk  |     Yes       |          No             |  1x                  | Open-source |       Yes          |   n/a        | Default alternative. | 
+| soplex |     Yes       |         Yes             |  0.5x                | Open-source | Yes (Windows only) | [SCIP Optimization Suite](https://scipopt.org/index.php#download). Location of SoPlex binary should be added to the system PATH. | 
+| cobra  |     Yes       |          ?              |  ?                   |  ?          |       No           | [Instructions](#cobra-toolbox). | Exact details depend which solver was enabled in COBRA Toolbox. | 
+
 * The open-source [GLPK](https://www.gnu.org/software/glpk/) solver is already distributed with RAVEN. This works well for solving LPs (e.g. "standard" flux balance analysis), but is not well-suited to solve MILP (e.g. with `fillGaps` or `tINIT`).
 * Alternatively, especially for solving MILPs, you can install [Gurobi Optimizer](http://www.gurobi.com/downloads/gurobi-optimizer) (version 7.5 or higher), for which an academic license is available [here](https://www.gurobi.com/downloads/end-user-license-agreement-academic/).
 * The open-source [SoPlex](https://soplex.zib.de/) solver allows for solving with "[iterative refinement](https://en.wikipedia.org/wiki/Iterative_refinement)", which prevents solution instability due to rounding errors, which can be a concern if the fluxes in a solution range across many orders of magnitude.
 * If the user has [the COBRA Toolbox](https://github.com/opencobra/cobratoolbox) [installed](#cobra-toolbox), one can use the default COBRA solver (set be `changeCobraSolver`).
 
 ### Gurobi
-* [Download](https://www.gurobi.com/products/gurobi-optimizer/) and install Gurobi to your favourite location.
-*  Make sure you obtained a [license](https://www.gurobi.com/downloads/end-user-license-agreement-academic/) following instructions for [Windows](https://www.gurobi.com/documentation/9.5/quickstart_windows/retrieving_and_setting_up_.html), [Mac](https://www.gurobi.com/documentation/9.5/quickstart_mac/retrieving_and_setting_up_.html) or [Unix](https://www.gurobi.com/documentation/9.5/quickstart_linux/retrieving_and_setting_up_.html).
+* [Download](https://www.gurobi.com/products/gurobi-optimizer/) and install Gurobi v7.5+ to your favourite location.
+* Make sure you [retrieve and setup](https://www.gurobi.com/documentation/10.0/quickstart_windows/retrieving_and_setting_up_.html) your Gurobi License. If suitable, [academic license](https://www.gurobi.com/downloads/end-user-license-agreement-academic/) are offered for free.
 *  Pay attention at what location the license file is stored, the default location is [recommended](https://support.gurobi.com/hc/en-us/articles/360013417211-Where-do-I-place-the-Gurobi-license-file-gurobi-lic-).
-*  To install Gurobi in MATLAB, follow the instructions for [Windows](https://www.gurobi.com/documentation/9.5/quickstart_windows/matlab_setting_up_grb_for_.html), [Mac](https://www.gurobi.com/documentation/9.5/quickstart_mac/matlab_setting_up_grb_for_.html) or [Unix](https://www.gurobi.com/documentation/9.5/quickstart_linux/matlab_setting_up_grb_for_.html).
+*  To install Gurobi in MATLAB, follow the instructions for [Windows](https://www.gurobi.com/documentation/10.0/quickstart_windows/matlab_setting_up_grb_for_.html), [Mac](https://www.gurobi.com/documentation/10.0/quickstart_mac/matlab_setting_up_grb_for_.html) or [Unix](https://www.gurobi.com/documentation/10.0/quickstart_linux/matlab_setting_up_grb_for_.html).
 *  Make sure that MATLAB remembers the Gurobi installation for next time, by running `savepath`.
 
-### SoPlex
-* Download and install the appropriate [SCIP Optimization Suite](https://scipopt.org/index.php#download) for your operating system.
-* Make sure that the location of the SoPlex binary is added to the system PATH.
-
 ## COBRA Toolbox
-*  To gain access to functions from the COBRA Toolbox, follow installation instructions provided [here](https://opencobra.github.io/cobratoolbox/latest/installation.html).
+*  To gain access to functions from the COBRA Toolbox and/or use whatever solver was setup in COBRA Toolbox, follow installation instructions provided [here](https://opencobra.github.io/cobratoolbox/latest/installation.html).
 *  To use COBRA-specific functions on a model, you are advised to first change the model into COBRA-format, using `modelCobra=ravenCobraWrapper(model)`.
 *  To use COBRA-specified solvers (e.g. open-source GLPK solver), configure COBRA and RAVEN with the following commands:
 
