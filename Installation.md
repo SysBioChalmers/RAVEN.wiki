@@ -54,7 +54,7 @@ checkInstallation
   
   
 * `checkInstallation` installs and tests general functioning of RAVEN. It recognises which solvers are installed and sets the default [solver](#solvers) (if possible `gurobi`, otherwise `glpk`).
-* The default RAVEN solver can be changed any time with: `setRavenSolver('solverName')`, where `'solverName'` can be either `'gurobi'`, `'glpk'` or `'cobra'`.
+* The default [RAVEN solver](#solvers) can be changed any time with: `setRavenSolver('solverName')`, where `'solverName'` can be either `'gurobi'`, `'glpk'`, `'soplex'` or `'cobra'`.
 * `checkInstallation` also tests various programs that are distributed with RAVEN (BLAST+, DIAMOND, HMMER). Correct functioning of these programs generally are required for making models from homology (BLAST+, DIAMOND) or making models from KEGG (HMMER). If the tests of these programs fail, they need to be re-compiled from their corresponding source codes. See the documentation for the corresponding software for more details.
 * If you plan to train HMMs based on a KEGG FTP-dump (which is rarely done, as we already distribute these for you), you should run `checkInstallation(true)` to also test the CD-HIT and MAFFT binaries. If you run MATLAB on Windows, you should have Windows Subsystem for Linux installed.
 
@@ -62,17 +62,12 @@ checkInstallation
 ## Solvers
 RAVEN can function with various solvers. Gurobi is recommended, but other solvers might be suitable to fit different requirements:
 
-| Solver | FBA (solveLP) | MILPs (fillGaps, tINIT) | Relative speed (FBA) | License | Distributed with RAVEN | Installation | Comments |
-|:------:|:-------------:|:-----------------------:|:--------------------:|:-------:|:----------------------:|:------------:|:--------:|
-| gurobi |     Yes       |         Yes             |  3x                  | Commercial  |       No           | [Instructions](#gurobi). | Free academic license available. Recommended alternative. | 
-|  glpk  |     Yes       |          No             |  1x                  | Open-source |       Yes          |   n/a        | Default alternative. | 
-| soplex |     Yes       |         Yes             |  0.5x                | Open-source | Yes (Windows only) | [SCIP Optimization Suite](https://scipopt.org/index.php#download). Location of SoPlex binary should be added to the system PATH. | 
-| cobra  |     Yes       |          ?              |  ?                   |  ?          |       No           | [Instructions](#cobra-toolbox). | Exact details depend which solver was enabled in COBRA Toolbox. | 
-
-* The open-source [GLPK](https://www.gnu.org/software/glpk/) solver is already distributed with RAVEN. This works well for solving LPs (e.g. "standard" flux balance analysis), but is not well-suited to solve MILP (e.g. with `fillGaps` or `tINIT`).
-* Alternatively, especially for solving MILPs, you can install [Gurobi Optimizer](http://www.gurobi.com/downloads/gurobi-optimizer) (version 7.5 or higher), for which an academic license is available [here](https://www.gurobi.com/downloads/end-user-license-agreement-academic/).
-* The open-source [SoPlex](https://soplex.zib.de/) solver allows for solving with "[iterative refinement](https://en.wikipedia.org/wiki/Iterative_refinement)", which prevents solution instability due to rounding errors, which can be a concern if the fluxes in a solution range across many orders of magnitude.
-* If the user has [the COBRA Toolbox](https://github.com/opencobra/cobratoolbox) [installed](#cobra-toolbox), one can use the default COBRA solver (set be `changeCobraSolver`).
+| Solver | FBA (solveLP) | MILPs (fillGaps, tINIT) | Speed (solveLP) | License | Distributed with RAVEN | Installation | Comments |
+|:------:|:-------------:|:-----------------------:|:---------------:|:-------:|:----------------------:|:------------:|:--------:|
+|  glpk  |     Yes       |          No             |  1x             | Open-source |       Yes          | Not required | Default alternative. | 
+| soplex |     Yes       |         Yes             |  0.5x           | Open-source | Yes (Windows only) | [SCIP Optimization Suite](https://scipopt.org/index.php#download). Location of SoPlex binary should be added to the system PATH. | Solves with "[iterative refinement](https://en.wikipedia.org/wiki/Iterative_refinement)", prevents solution instability due to rounding errors, which can be a concern if fluxes range across many orders of magnitude.
+| gurobi |     Yes       |         Yes             |  4x             | Commercial  |       No           | [Instructions](#gurobi). | Free academic license available. Recommended alternative. | 
+| cobra  |     Yes       |          ?              |  ?              |  ?          |       No           | [Instructions](#cobra-toolbox). | Exact details depend which solver was enabled in COBRA Toolbox with `changeCobraSolver`. | 
 
 ### Gurobi
 * [Download](https://www.gurobi.com/products/gurobi-optimizer/) and install Gurobi v7.5+ to your favourite location.
