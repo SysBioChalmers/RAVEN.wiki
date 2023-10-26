@@ -14,6 +14,7 @@ Any problems you might encounter during installation (for instance non-working b
 * Open [Add-Ons Explorer](https://se.mathworks.com/help/matlab/matlab_env/get-add-ons.html) in MATLAB: in the Home tab and the Environment section, click the Add-Ons icon.
 * Search for `RAVEN Toolbox` and click `Add` -> `Add to MATLAB`.
 * Follow the [Install RAVEN in MATLAB](#install-raven-in-matlab) instructions below.
+  * If RAVEN commands are not recognized, you might need to enable it by running `matlab.addons.enableAddon("RAVEN")`.
 
 > #### Upgrade RAVEN as MATLAB Add-On
 > * In the Home tab, click on Help > Check for Updates.
