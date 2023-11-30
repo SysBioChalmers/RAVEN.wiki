@@ -8,8 +8,6 @@
 ## Obtain RAVEN Toolbox
 Use one of the three following ways to obtain RAVEN Toolbox: [easy](#easy) / [medium](#medium) / [advanced](#advanced).
 
-Any problems you might encounter during installation (for instance non-working binaries when running `checkInstallation`) might be resolved by switching to the more advanced way of installing RAVEN.
-
 ### Easy
 * Open [Add-Ons Explorer](https://se.mathworks.com/help/matlab/matlab_env/get-add-ons.html) in MATLAB: in the Home tab and the Environment section, click the Add-Ons icon.
 * Search for `RAVEN Toolbox` and click `Add` -> `Add to MATLAB`.
