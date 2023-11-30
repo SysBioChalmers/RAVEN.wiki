@@ -6,7 +6,7 @@
 
 # Installation instructions
 ## Obtain RAVEN Toolbox
-Use one of the three following ways to obtain RAVEN Toolbox: [easy]/(#easy) / [medium](#medium) / [advanced](#advanced).
+Use one of the three following ways to obtain RAVEN Toolbox: [easy](#easy) / [medium](#medium) / [advanced](#advanced).
 
 Any problems you might encounter during installation (for instance non-working binaries when running `checkInstallation`) might be resolved by switching to the more advanced way of installing RAVEN.
 
