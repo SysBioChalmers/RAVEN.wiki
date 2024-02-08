@@ -64,7 +64,7 @@ RAVEN can function with various solvers. Gurobi is recommended, but other solver
 | Solver | FBA<sup>1</sup> | MILPs<sup>2</sup>  | Speed<sup>1</sup> | License | Installation | Comments |
 |:-------|:----------------|:-------------------|:------------------|:--------|:-------------|:---------|
 |  glpk  |     Yes         |         No         |  1x               | Open&#x2011;source | RAVEN built-in. | Default alternative. | 
-| soplex |     Yes         |         Yes        |  0.33x            | Open&#x2011;source | Win: RAVEN built-in. Mac/Linux: [SCIP](https://scipopt.org/index.php#download). | Solves with "[iterative refinement](https://en.wikipedia.org/wiki/Iterative_refinement)", prevents solution instability due to rounding errors, which can be a concern if fluxes range across many orders of magnitude.
+| scip |     Yes         |         Yes        |  0.33x            | Open&#x2011;source | Win: RAVEN built-in. Mac/Linux: [SCIP](https://github.com/scipopt/MatlabSCIPInterface). | Not enabled by default. On Windows, run `setRavenSolver('scip')` to download and install the required pre-compiled files.
 | gurobi |     Yes         |         Yes        |  4.2x             | Commercial  | [Instructions](#gurobi). | Free academic license available. Recommended alternative. | 
 | cobra  |     Yes         |          ?         |  ?                |  ?          | [Instructions](#cobra-toolbox). | Exact details depend which solver was enabled in COBRA Toolbox with `changeCobraSolver`. | 
 
@@ -72,9 +72,9 @@ RAVEN can function with various solvers. Gurobi is recommended, but other solver
 <sup>2</sup> When running `fillGaps` or `tINIT`.
 ### Gurobi
 * [Download](https://www.gurobi.com/products/gurobi-optimizer/) and install Gurobi v7.5+ to your favourite location.
-* Make sure you [retrieve and setup](https://www.gurobi.com/documentation/10.0/quickstart_windows/retrieving_and_setting_up_.html) your Gurobi License. If suitable, [academic license](https://www.gurobi.com/downloads/end-user-license-agreement-academic/) are offered for free.
+* Make sure you [retrieve and setup](https://support.gurobi.com/hc/en-us/articles/12872879801105-How-do-I-retrieve-and-set-up-a-Gurobi-license) your Gurobi License. If suitable, [academic license](https://www.gurobi.com/downloads/end-user-license-agreement-academic/) are offered for free.
 *  Pay attention at what location the license file is stored, the default location is [recommended](https://support.gurobi.com/hc/en-us/articles/360013417211-Where-do-I-place-the-Gurobi-license-file-gurobi-lic-).
-*  To install Gurobi in MATLAB, follow the instructions for [Windows](https://www.gurobi.com/documentation/10.0/quickstart_windows/matlab_setting_up_grb_for_.html), [Mac](https://www.gurobi.com/documentation/10.0/quickstart_mac/matlab_setting_up_grb_for_.html) or [Unix](https://www.gurobi.com/documentation/10.0/quickstart_linux/matlab_setting_up_grb_for_.html).
+*  To install Gurobi in MATLAB, follow the [instructions](https://support.gurobi.com/hc/en-us/articles/4533938303505-How-do-I-install-Gurobi-for-Matlab).
 *  Make sure that MATLAB remembers the Gurobi installation for next time, by running `savepath`.
 
 ## COBRA Toolbox
