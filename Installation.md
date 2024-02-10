@@ -1,3 +1,5 @@
+[Required software](#required-software) # [Installation instructions](#installation-instructions) # [Optional software](#optional-software) ([Solvers](#solvers) | [COBRA Toolbox](#cobra-toolbox)) # [Uninstall](#uninstall)
+
 # Required software
 * A functional [MATLAB](https://mathworks.com/products/matlab.html) installation (version 2016b or later).
 * Recommended: [Gurobi](#gurobi) as alternative [solver](#solvers).
@@ -86,3 +88,16 @@ RAVEN can function with various solvers. Gurobi is recommended, but other solver
 changeCobraSolver('glpk')
 setRavenSolver('cobra')
 ```
+
+# Uninstall
+How to uninstall / remove RAVEN depends on how it was [installed](#installation-instructions):
+
+### Easy
+* Uninstall RAVEN via the Add-Ons Explorer. This should automatically remove RAVEN from the MATLAB path.
+* To confirm that RAVEN has been removed, if you run `removeRavenFromPath` it should return: `Unrecognized function or variable 'removeRavenFromPath'.`
+
+### Medium or Advanced
+* Run `which removeRavenFromPath` and note down the path where RAVEN is installed.
+* Run `removeRavenFromPath` to remove all mentions to RAVEN from the MATLAB path.
+  * You may want to repeat this step, to confirm that it has succeeded.
+* In your computer's file manager, remove the RAVEN folder and all its content.
