@@ -5,6 +5,7 @@
   * [More from SysBio Chalmers](https://github.com/SysBioChalmers/RAVEN/wiki#more-from-sysbio-chalmers)
 * [Installation](https://github.com/SysBioChalmers/RAVEN/wiki/Installation#installation)
   * [Solvers](https://github.com/SysBioChalmers/RAVEN/wiki/Installation#solvers)
+  * [Uninstall](https://github.com/SysBioChalmers/RAVEN/wiki/Installation#uninstall)
 * [External Databases](https://github.com/SysBioChalmers/RAVEN/wiki/External-Databases#external-databases)
 * Getting Started
   * [Tutorials](https://github.com/SysBioChalmers/RAVEN/wiki/Tutorials)
