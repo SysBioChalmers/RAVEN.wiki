@@ -16,7 +16,7 @@ Use one of the three following ways to obtain RAVEN Toolbox: [easy](#easy) / [me
 * Follow the [Install RAVEN in MATLAB](#install-raven-in-matlab) instructions below.
   * If RAVEN commands are not recognized, you might need to enable it by running `matlab.addons.enableAddon("RAVEN")`.
 
-> #### Upgrade RAVEN as MATLAB Add-On
+> ### Upgrade RAVEN after Easy installation
 > * In the Home tab, click on Help > Check for Updates.
 > * Click on the Update button for RAVEN Toolbox.
 > * If RAVEN Toolbox is not mentioned among the Updates, it might help to restart MATLAB.
@@ -26,7 +26,7 @@ Use one of the three following ways to obtain RAVEN Toolbox: [easy](#easy) / [me
 * Extract the ZIP file to your favourite directory.
 * Follow the [Install RAVEN in MATLAB](#install-raven-in-matlab) instructions below.
 
-> #### Upgrade to latest RAVEN release
+> ### Upgrade RAVEN after Medium installation
 > * Close MATLAB.
 > * First delete the complete `RAVEN` folder from your computer.
 > * Optional: run `pathtool` to remove all mentions of the RAVEN folder and subfolders from the MATLAB path, and click `Save`. This prevents warning messages regarding non-existing paths when opening MATLAB anew.
@@ -42,6 +42,11 @@ git clone --depth=1 https://github.com/SysBioChalmers/RAVEN.git
 ```
 * Follow the [Install RAVEN in MATLAB](#install-raven-in-matlab) instructions below.
 
+> ### Upgrade RAVEN after Advanced installation
+> * Close MATLAB.
+> * Through your usual git routines, pull and checkout the latest commit on the `main` branch.
+> * Follow the [Install RAVEN in MATLAB](#install-raven-in-matlab) instructions below.
+
 ## Install RAVEN in MATLAB
 * If RAVEN was obtained via MATLAB Add-Ons Explorer (the "[easy](#easy)" approach), directly run in MATLAB:
 ```matlab
@@ -52,7 +57,6 @@ checkInstallation
 cd('[location]/RAVEN/installation'))
 checkInstallation
 ```
-  
   
 * `checkInstallation` installs and tests general functioning of RAVEN. It recognises which solvers are installed and sets the default [solver](#solvers) (if possible `gurobi`, otherwise `glpk`).
 * The default [RAVEN solver](#solvers) can be changed any time with: `setRavenSolver('solverName')`, where `'solverName'` can be either `'gurobi'`, `'glpk'`, `'soplex'` or `'cobra'`.
