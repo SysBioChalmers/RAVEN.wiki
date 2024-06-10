@@ -20,6 +20,7 @@ Use one of the three following ways to obtain RAVEN Toolbox: [easy](#easy) / [me
 > * In the Home tab, click on Help > Check for Updates.
 > * Click on the Update button for RAVEN Toolbox.
 > * If RAVEN Toolbox is not mentioned among the Updates, it might help to restart MATLAB.
+> * Follow the [Install RAVEN in MATLAB](#install-raven-in-matlab) instructions below.
 
 ### Medium
 * Download the latest [release](https://github.com/SysBioChalmers/RAVEN/releases) of the RAVEN Toolbox.
