@@ -10,8 +10,8 @@ The HMM sets can be downloaded **automatically** during the model reconstruction
 
 | KEGG Release | RAVEN Releases | Dataset/dataDir | Phylogeny | Software Used | CD-HIT Identity |
 |:------------:|:---------------:|:---------------:|:---------:|:-------------:|:---------------:|
-| 104.0 | RAVEN 2.8.0+ | [euk90_kegg104](https://github.com/SysBioChalmers/RAVEN/releases/download/v2.8.0/euk90_kegg104.zip) | Eukaryote | cd-hit-v4.8.1<br>mafft-7.490<br>hmmer-3.3.2 | 90% | 
-| 104.0 | RAVEN 2.8.0+ | [prok90_kegg104](https://github.com/SysBioChalmers/RAVEN/releases/download/v2.8.0/prok90_kegg104.zip) | Prokaryote | cd-hit-v4.8.1<br>mafft-7.490<br>hmmer-3.3.2 | 90% |
+| 105.0 | RAVEN 2.8.0+ | [euk90_kegg105](https://github.com/SysBioChalmers/RAVEN/releases/download/v2.8.0/euk90_kegg105.zip) | Eukaryote | cd-hit-v4.8.1<br>mafft-7.490<br>hmmer-3.3.2 | 90% | 
+| 105.0 | RAVEN 2.8.0+ | [prok90_kegg105](https://github.com/SysBioChalmers/RAVEN/releases/download/v2.8.0/prok90_kegg105.zip) | Prokaryote | cd-hit-v4.8.1<br>mafft-7.490<br>hmmer-3.3.2 | 90% |
 | 102.0 | RAVEN 2.7.4 - 2.7.9 | [euk90_kegg102](https://github.com/SysBioChalmers/RAVEN/releases/download/v2.7.4/euk90_kegg102.zip) | Eukaryote | cd-hit-v4.8.1<br>mafft-7.490<br>hmmer-3.3.2 | 90% | 
 | 102.0 | RAVEN 2.7.4 - 2.7.9 | [prok90_kegg102](https://github.com/SysBioChalmers/RAVEN/releases/download/v2.7.4/prok90_kegg102.zip) | Prokaryote | cd-hit-v4.8.1<br>mafft-7.490<br>hmmer-3.3.2 | 90% |
 | 100.0 | RAVEN 2.6.0 - 2.7.3 | [euk90_kegg100](https://github.com/SysBioChalmers/RAVEN/releases/download/v2.6.0/euk90_kegg100.zip) | Eukaryote | cd-hit-v4.8.1<br>mafft-7.490<br>hmmer-3.3.2 | 90% | 
