@@ -49,7 +49,7 @@ git clone --depth=1 https://github.com/SysBioChalmers/RAVEN.git
 > * Follow the [Install RAVEN in MATLAB](#install-raven-in-matlab) instructions below.
 
 ## Install RAVEN in MATLAB
-* If RAVEN was obtained via MATLAB Add-Ons Explorer (the "[easy](#easy)" approach), directly run in MATLAB:
+* If RAVEN was obtained via MATLAB [Add-Ons Explorer](https://se.mathworks.com/help/matlab/matlab_env/get-add-ons.html) (the "[easy](#easy)" approach), directly run in MATLAB:
 ```matlab
 checkInstallation
 ```
@@ -98,7 +98,7 @@ setRavenSolver('cobra')
 How to uninstall / remove RAVEN depends on how it was [installed](#installation-instructions):
 
 ### Easy
-* Uninstall RAVEN via the Add-Ons Explorer. This should automatically remove RAVEN from the MATLAB path.
+* Uninstall RAVEN via the [Add-Ons Explorer](https://se.mathworks.com/help/matlab/matlab_env/get-add-ons.html). This should automatically remove RAVEN from the MATLAB path.
 * To confirm that RAVEN has been removed, if you run `removeRavenFromPath` it should return: `Unrecognized function or variable 'removeRavenFromPath'.`
 
 ### Medium or Advanced
