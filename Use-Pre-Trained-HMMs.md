@@ -8,21 +8,23 @@ CD-HIT was used to obtain the non-redundant representative KEGG Orthology protei
  
 The HMM sets can be downloaded **automatically** during the model reconstruction from KEGG (set the *dataDir* parameter in *getKEGGModelForOrganism*). Alternatively, the download links are provided below. The following HMM sets are available:
 
-| KEGG Release | Dataset/dataDir | Phylogeny | Software Used | CD-HIT Identity | CD-HIT Overlap |
-|:------------:|:---------------:|:---------:|:-------------:|:---------------:|:--------------:|
-|     94.0     | [euk100_kegg94](https://chalmersuniversity.box.com/shared/static/wbnghgtpgftb6pcw572bhkl9a8ekh32d)<br>[euk90_kegg94](https://chalmersuniversity.box.com/shared/static/754bdz0965261fktzlwc77rcv7me87i6)<br>[euk50_kegg94](https://chalmersuniversity.box.com/shared/static/5xwgv17cn099xn7bxo2dq5h1dsdxrhn7) | eukaryota | cd-hit-v4.8.1<br>mafft-7.467<br>hmmer-3.3 | 100%<br>90%<br>50% | 90% |
-|     94.0     | [prok100_kegg94](https://chalmersuniversity.box.com/shared/static/azpn5lwrb4gind2mn5hnbmux0lao5vt5)<br>[prok90_kegg94](https://chalmersuniversity.box.com/shared/static/j19ybilr7js34uisnss92gvq5g6lljkk)<br>[prok50_kegg94](https://chalmersuniversity.box.com/shared/static/b5vn631jrwdzcj4uwmvbshe2ws3zoalm) | prokaryota | cd-hit-v4.8.1<br>mafft-7.467<br>hmmer-3.3 | 100%<br>90%<br>50% | 90% |
-|     91.0     | [euk100_kegg91](https://chalmersuniversity.box.com/shared/static/g54v35bgs7jkwnfkex67nv85izcgkrzd)<br>[euk90_kegg91](https://chalmersuniversity.box.com/shared/static/c9v85di90a2htiia8a7nhgwzmgtd0k4u)<br>[euk50_kegg91](https://chalmersuniversity.box.com/shared/static/w1713ndbplvdha26dj1n5oi826153lfp) | eukaryota | cd-hit-v4.8.1<br>mafft-7.427<br>hmmer-3.2.1 | 100%<br>90%<br>50% | 90% |
-|     91.0     | [prok100_kegg91](https://chalmersuniversity.box.com/shared/static/3h8a21cjc0mifj9mqrwlpdoxq8g6u02d)<br>[prok90_kegg91](https://chalmersuniversity.box.com/shared/static/vvwvdkln7bn9nca08567iiuoirp3rdqy)<br>[prok50_kegg91](https://chalmersuniversity.box.com/shared/static/l6jf5sg135yhd3zjek7ssds6agw5gc8f) | prokaryota | cd-hit-v4.8.1<br>mafft-7.427<br>hmmer-3.2.1 | 100%<br>90%<br>50% | 90% |
-|     87.1     | [euk100_kegg87](https://chalmersuniversity.box.com/shared/static/13x9tuuux0gkni0grw6fnhjdtziva4tp)<br>[euk90_kegg87](https://chalmersuniversity.box.com/shared/static/gv8boei9nrt5s1od7da0nrtqx18a1k3f)<br>[euk50_kegg87](https://chalmersuniversity.box.com/shared/static/f27ofcyu7s7xw1ftjrn864w3c0vgnksa) | eukaryota | cd-hit-v4.6.6<br>mafft-7.305<br>hmmer-3.1b2 | 100%<br>90%<br>50% | 90% |
-|     87.1     | [prok100_kegg87](https://chalmersuniversity.box.com/shared/static/u8c7ljqnzzii7oxg6g36lp7cgtgwu4ci)<br>[prok90_kegg87](https://chalmersuniversity.box.com/shared/static/u3z7s31q5be4zqpmmsxgvfb0ye1x2lez)<br>[prok50_kegg87](https://chalmersuniversity.box.com/shared/static/rsug46hptvoy7hurooi6fsc1hz2f5b6v) | prokaryota | cd-hit-v4.6.6<br>mafft-7.305<br>hmmer-3.1b2 | 100%<br>90%<br>50% | 90% |
-|     82.0     | [euk100_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/euk100_kegg82.zip)<br>[euk90_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/euk90_kegg82.zip)<br>[euk50_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/euk50_kegg82.zip) | eukaryota | cd-hit-v4.6.6<br>mafft-7.305<br>hmmer-3.1b2 | 100%<br>90%<br>50% | 90% |
-|     82.0     | [prok100_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/prok100_kegg82.zip)<br>[prok90_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/prok90_kegg82.zip)<br>[prok50_kegg82](http://biomet-toolbox.chalmers.se/tools/downloadable/files/prok50_kegg82.zip) | prokaryota | cd-hit-v4.6.6<br>mafft-7.305<br>hmmer-3.1b2 | 100%<br>90%<br>50% | 90% |
-|     58.1     | [eukaryota](http://biomet-toolbox.chalmers.se/tools/downloadable/files/eukaryota.zip) | eukaryota | clustalw2<br>hmmer-2.3.2 | n/a | n/a |
-|     58.1     | [prokaryota](http://biomet-toolbox.chalmers.se/tools/downloadable/files/prokaryota.zip) | prokaryota | clustalw2<br>hmmer-2.3.2 | n/a | n/a |
+| KEGG Release | RAVEN Releases | Dataset/dataDir | Phylogeny | Software Used | CD-HIT Identity |
+|:------------:|:---------------:|:---------------:|:---------:|:-------------:|:---------------:|
+| 104.0 | RAVEN 2.8.0+ | [euk90_kegg104](https://github.com/SysBioChalmers/RAVEN/releases/download/v2.8.0/euk90_kegg104.zip) | Eukaryote | cd-hit-v4.8.1<br>mafft-7.490<br>hmmer-3.3.2 | 90% | 
+| 104.0 | RAVEN 2.8.0+ | [prok90_kegg104](https://github.com/SysBioChalmers/RAVEN/releases/download/v2.8.0/prok90_kegg104.zip) | Prokaryote | cd-hit-v4.8.1<br>mafft-7.490<br>hmmer-3.3.2 | 90% |
+| 102.0 | RAVEN 2.7.4 - 2.7.9 | [euk90_kegg102](https://github.com/SysBioChalmers/RAVEN/releases/download/v2.7.4/euk90_kegg102.zip) | Eukaryote | cd-hit-v4.8.1<br>mafft-7.490<br>hmmer-3.3.2 | 90% | 
+| 102.0 | RAVEN 2.7.4 - 2.7.9 | [prok90_kegg102](https://github.com/SysBioChalmers/RAVEN/releases/download/v2.7.4/prok90_kegg102.zip) | Prokaryote | cd-hit-v4.8.1<br>mafft-7.490<br>hmmer-3.3.2 | 90% |
+| 100.0 | RAVEN 2.6.0 - 2.7.3 | [euk90_kegg100](https://github.com/SysBioChalmers/RAVEN/releases/download/v2.6.0/euk90_kegg100.zip) | Eukaryote | cd-hit-v4.8.1<br>mafft-7.490<br>hmmer-3.3.2 | 90% | 
+| 100.0 | RAVEN 2.6.0 - 2.7.3 | [prok90_kegg100](https://github.com/SysBioChalmers/RAVEN/releases/download/v2.6.0/prok90_kegg100.zip) | Prokaryote | cd-hit-v4.8.1<br>mafft-7.490<br>hmmer-3.3.2 | 90% |
+| 94.0 | RAVEN 2.4.0 - 2.5.3 | [euk100_kegg94](https://github.com/SysBioChalmers/RAVEN/releases/download/v2.4.0/euk100_kegg94.zip) | Eukaryote | cd-hit-v4.8.1<br>mafft-7.490<br>hmmer-3.3.2 | 100% | 
+| 94.0 | RAVEN 2.4.0 - 2.5.3 | [euk90_kegg94](https://github.com/SysBioChalmers/RAVEN/releases/download/v2.4.0/euk90_kegg94.zip) | Eukaryote | cd-hit-v4.8.1<br>mafft-7.490<br>hmmer-3.3.2 | 90% | 
+| 94.0 | RAVEN 2.4.0 - 2.5.3 | [euk50_kegg94](https://github.com/SysBioChalmers/RAVEN/releases/download/v2.4.0/euk50_kegg94.zip) | Eukaryote | cd-hit-v4.8.1<br>mafft-7.490<br>hmmer-3.3.2 | 50% | 
+| 94.0 | RAVEN 2.4.0 - 2.5.3 | [prok100_kegg94](https://github.com/SysBioChalmers/RAVEN/releases/download/v2.4.0/prok100_kegg94.zip) | Prokaryote | cd-hit-v4.8.1<br>mafft-7.490<br>hmmer-3.3.2 | 100% | 
+| 94.0 | RAVEN 2.4.0 - 2.5.3 | [prok90_kegg94](https://github.com/SysBioChalmers/RAVEN/releases/download/v2.4.0/prok90_kegg94.zip) | Prokaryote | cd-hit-v4.8.1<br>mafft-7.490<br>hmmer-3.3.2 | 90% | 
+| 94.0 | RAVEN 2.4.0 - 2.5.3 | [prok50_kegg94](https://github.com/SysBioChalmers/RAVEN/releases/download/v2.4.0/prok50_kegg94.zip) | Prokaryote | cd-hit-v4.8.1<br>mafft-7.490<br>hmmer-3.3.2 | 50% | 
 
 The model can be reconstructed by running the following command:
 ```matlab
-model=getKEGGModelForOrganism('abc','inputFasta.fa','euk100_kegg94','outputDirectory',true,true,true,true,10^-50,0.8,0.3,-1,inf,1);
+model=getKEGGModelForOrganism('abc','inputFasta.fa','euk90_kegg104','outputDirectory',true,true,true,true,10^-50,0.8,0.3,-1,inf,1);
 ```
 NOTE: Unlike in [the model reconstruction based on KEGG Organism three-four letter code](https://github.com/SysBioChalmers/RAVEN/wiki/Based-on-KEGG-Organism-Code), the first input parameter is only used in `model.id` and does not influence the homology search in any way, so any string can be used here.
