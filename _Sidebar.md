@@ -22,6 +22,7 @@
   * [Pull Requests](https://github.com/SysBioChalmers/RAVEN/wiki/Development-Policy#pull-requests)
   * [Versioning](https://github.com/SysBioChalmers/RAVEN/wiki/Development-Policy#versioning)
   * [Categorize Releases](https://github.com/SysBioChalmers/RAVEN/wiki/Development-Policy#categorize-releases)
+  * [Make a new release](https://github.com/SysBioChalmers/RAVEN/wiki/Development-Policy#make-a-new-release)
 * [Known Issues](https://github.com/SysBioChalmers/RAVEN/wiki/KnownIssues)
 * Developer Protocols
   * [KEGG Update in RAVEN](https://github.com/SysBioChalmers/RAVEN/wiki/KEGG-Update-in-RAVEN)
