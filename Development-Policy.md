@@ -55,13 +55,13 @@ Ensure that the documentation is also updated (in `devel`) before creating a PR 
     * with binary file changes
 
 ## Make a New Release
-** Work in progress**
-
-* Start a PR from develop to main with summary of all PRs since the last release, titled "RAVEN 2.9.3" (replace 2.9.3 with the version that should be made)
+* Start a PR from develop to main with summary of all PRs since the last release, titled "RAVEN 2.9.3" (replace 2.9.3 with the version of the next release)
 * Once ready, locally merge develop into main by accepting all changes using following commands, and push to origin:
     * `git checkout main`
     * `git pull`
-    * `git merge -Xtheirs develop -m "RAVEN 2.9.3"` (replace 2.9.3 with the version that should be made)
+    * `git merge -Xtheirs develop -m "RAVEN 2.9.3"` (replace 2.9.3 with the version of the next release)
+    * `printf "2.9.3" > version.txt` (replace 2.9.3 with the version of the next release)
+    * `git stage version.txt`
+    * `git commite --amend --no-edit`
     * `git push`
-* Bump the version number in `version.txt` in the `main` branch, directly on GitHub, and push change to `main`.
-* Initiate a new release, with name and tag "v2.9.3" (replace 2.9.3 with the version that should be made)
+* Initiate a new release, with name and tag "v2.9.3" (replace 2.9.3 with the version of the next release)
