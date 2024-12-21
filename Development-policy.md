@@ -1,15 +1,15 @@
-## Development Policy
+## Development policy
 
 Anybody is welcome to contribute to the development of the RAVEN Toolbox, but please abide by the following guidelines.
 
 Each function should start with a commented section describing the function and explaining the parameters. Existing functions can clarify what style should be used.
 
-### Bugfixes, New Features and Functions
+### Bugfixes, new features and functions
 * For any development, whether bug fixes, introducing new functions or new/updated features for existing functions: make a separate branch from `devel` and name the branch for instance after the function/feature you are fixing/developing. If you work on a fix, start the branch name with `fix/`, if you work on a feature, start the branch name with `feat/`. Examples: `fix/format_reactions` or `feat/new_algorithms`.
 * Make commits to this branch while developing. Aim for backward compatibility, and try to avoid very new MATLAB functions when possible, to accommodate users with older MATLAB versions.
 * When you are happy with your new function/feature, make a pull request to the `devel` branch. Also, see [Pull request](#pull-request) below.
 
-### Semantic Commits
+### Semantic commits
 Use semantic commit messages to make it easier to show what you are aiming to do:
 * `chore`: updating binaries, KEGG or MetaCyc database files, etc.
 * `doc`: updating documentation (in `doc` folder) or explanatory comments in functions.
@@ -26,7 +26,7 @@ fix: optimizeProb parsing results from Gurobi
 ```
 A more detailed explanation or comments can be left in the commit description.
 
-### External Software Update
+### External software update
 * Once the newer version for any external software (BLAST+, CD-HIT, DIAMOND, HMMER, MAFFT, WoLFPSORT) is available, identify the newest version which is simultaneously available for macOS, Unix/Linux and Windows
 * Create a separate branch from the `devel` branch and name it e.g. `chore/updateBinaries`
 * Commit the changes for each program and operating system separately, e.g. `chore: update HMMER (Win) to 3.2.1`
@@ -34,7 +34,7 @@ A more detailed explanation or comments can be left in the commit description.
 * Update the version number in `RAVENdir/software/version.txt` file.
 * Do some testing to ensure that the new binaries are working correctly. Upon successful tests, create a Pull Request to the `devel` branch.
 
-### Pull Requests
+### Pull requests
 * No changes should be directly committed to the `main` or `devel` branches. Commits are made to side branches, after which pull requests are made for merging with `main` or `devel`.
 * The person making the pull request and the one accepting the merge _cannot_ be the same person.
 * Typically, wait a few days before merging, to allow for other developers to inspect the pull request.
@@ -45,7 +45,7 @@ RAVEN Toolbox follows [semantic versioning](https://semver.org/). After each suc
 
 Ensure that the documentation is also updated (in `devel`) before creating a PR to `main`. It can be updated by running `updateDocumentation()`.
 
-### Categorize Releases
+### Categorize releases
 * PRs pushed into `main` should be patch releases by default.
 * Developers who push PRs to `devel` may propose target release categories (e.g. minor or patch) that can be commented on and discussed by reviewers and other developers.
 * As a result of the above step, minor releases hopefully can be determined.
@@ -54,7 +54,7 @@ Ensure that the documentation is also updated (in `devel`) before creating a PR 
     * script reusability (i.e. with parameter changes in RAVEN functions)
     * with binary file changes
 
-## Make a New Release
+## Make a new release
 * Start a PR from develop to main with summary of all PRs since the last release, titled "RAVEN 2.9.3" (replace 2.9.3 with the version of the next release)
 * Once ready, locally merge develop into main by accepting all changes using following commands, and push to origin:
     * `git checkout main`
