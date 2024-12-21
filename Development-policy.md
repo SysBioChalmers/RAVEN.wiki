@@ -1,5 +1,3 @@
-## Development policy
-
 Anybody is welcome to contribute to the development of the RAVEN Toolbox, but please abide by the following guidelines.
 
 Each function should start with a commented section describing the function and explaining the parameters. Existing functions can clarify what style should be used.
