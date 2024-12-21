@@ -60,6 +60,6 @@ Ensure that the documentation is also updated (in `devel`) before creating a PR 
     * `git merge -Xtheirs develop -m "RAVEN 2.9.3"` (replace 2.9.3 with the version of the next release)
     * `printf "2.9.3" > version.txt` (replace 2.9.3 with the version of the next release)
     * `git stage version.txt`
-    * `git commite --amend --no-edit`
+    * `git commit --amend --no-edit`
     * `git push`
 * Initiate a new release, with name and tag "v2.9.3" (replace 2.9.3 with the version of the next release)
