@@ -60,19 +60,18 @@ This is the step-by-step protocol for developers to update the KEGG database whi
 ## Step III. Compile and Update the External Binaries in RAVEN:
 **NOTE**: During this step, we only consider updating the external binaries required in KEGG-based GEM reconstruction: `MAFFT`, `CD-HIT` and `HMMER`. While the update is super simple for `MAFFT`, it takes additional efforts and time to prepare the updates for `CD-HIT` and `HMMER`. The latter is complicated due to the need to prepare the binaries for all three systems (macOS, Unix/Linux and Windows).
 
-* **III-a**. Update `MAFFT`: As it is with version 7.427, the developer distributes the standalone _all-in-one packages_ for macOS, Unix and Windows systems:
-  * **III-a-i**. Go to the [official `MAFFT` website](https://mafft.cbrc.jp/alignment/software/) and identify the latest available version, which is **simultaneously** available as _all-in-one package_ for macOS, Unix/Linux and Windows. Regarding Unix/Linux, do not consider `rpm`, `deb` versions, but search for _Portable package_ instead. If the newest version is not available for all three systems, use the older version which is available for all three systems. For instance, in August 2019 the newest `MAFFT` version for Windows was 7.429, but since it was not available for the other two systems, the older version 7.427, which was available for all three systems, was considered.
+* **III-a**. Update `MAFFT`: As it is with version 7.427, the developer distributes the standalone _all-in-one packages_ for macOS and Unix systems:
+  * **III-a-i**. Go to the [official `MAFFT` website](https://mafft.cbrc.jp/alignment/software/) and identify the latest available version, which is **simultaneously** available as _all-in-one package_ for macOS and Unix/Linux. Regarding Unix/Linux, do not consider `rpm`, `deb` versions, but search for _Portable package_ instead. Choose the latest version that is available for both macOS and Unix/Linux.
   * **III-a-ii**. Remove all the files from `RAVENdir/software/mafft` directory.
-  * **III-a-iii**. Download the three `MAFFT` _all-in-one_/_portable_ _packages_ identified in **Step III-a-i**. Also, download the license file (e.g., version 7.427 has a BSD license). Place all the download files in `RAVENdir/software/mafft` directory.
-  * **III-a-iv**. Extract all three downloaded archives. Ensure that all three `MAFFT` executable files, called as `mafft.bat`, are available in the following directories:
+  * **III-a-iii**. Download the two `MAFFT` _all-in-one_/_portable_ _packages_ identified in **Step III-a-i**. Also, download the license file (e.g., version 7.427 has a BSD license). Place all the download files in `RAVENdir/software/mafft` directory.
+  * **III-a-iv**. Extract both downloaded archives. Ensure that the `MAFFT` executable files `mafft.bat` are available in the following directories:
     * `RAVENdir/software/mafft/mafft-linux64/mafft.bat`
     * `RAVENdir/software/mafft/mafft-mac/mafft.bat`
-    * `RAVENdir/software/mafft/mafft-win/mafft.bat`
-  * **III-a-v**. Remove the three downloaded archives from `RAVENdir/software/mafft` directory. This directory must now contain **only** the license file and three sub-directories.
+  * **III-a-v**. Remove the downloaded archives from `RAVENdir/software/mafft` directory. This directory must now contain **only** the license file and two sub-directories.
   * **III-a-vi**. Update the version number for `MAFFT` in `RAVENdir/software/versions.txt` with the one identified in **Step III-a-i**.
-  * **III-a-vii**. Commit the changes through 5 commits: three commits for each operating system, one commit for the license file and one commit for the version change in `RAVENdir/software/versions.txt`.
+  * **III-a-vii**. Commit the changes.
 * **III-b**. Update `CD-HIT` and `HMMER`:
-  * **III-b-i**. Go to the official [`CD-HIT`](http://weizhongli-lab.org/cd-hit/) and [`HMMER`](http://hmmer.org/) websites and identify their corresponding latest versions.
+  * **III-b-i**. Go to the official [`CD-HIT`](https://github.com/weizhongli/cdhit/releases) and [`HMMER`](http://hmmer.org/) websites and identify their corresponding latest versions.
   * **III-b-ii**. Remove all the files from `RAVENdir/software/cd-hit` and `RAVENdir/software/hmmer` directories.
   * **III-b-iii**. In macOS, try to install `CD-HIT` and `HMMER` using [`Homebrew`](https://brew.sh/) in `Terminal`:
     ```Terminal
@@ -137,26 +136,7 @@ Then make sure that the installed versions are the newest ones as identified in 
     cp `which hmmbuild` RAVENdir/software/hmmer/hmmbuild
     cp `which hmmsearch` RAVENdir/software/hmmer/hmmsearch
     ```
-  * **III-b-v**. In Windows, the only available option to install `CD-HIT` and `HMMER` is through the manual binaries' compilation. We do it in `Cygwin` (64-bit version). Even if `Cygwin` is already installed on the computer, download the [`Cygwin` installer](https://www.cygwin.com/) again and select the following packages during installation:
-    * gcc-g++ : - GNU Compiler Collection (c++)
-    * openssh : the openssh server and client programs
-    * make : the gnu version of the make utility
-    * ncurses : terminal display utilities
-    * clisp : an ANSI common LUSP implementation
-    * vim minimal : minimal vi-text editor
-    * zlib-dev : gzip de/compression library (development)
-
-    **NOTE**: Try to install the latest possible versions, but avoid the versions flagged with `-test`, etc.
-    
-    Then download the latest version source codes for [`CD-HIT`](http://weizhongli-lab.org/cd-hit/) and [`HMMER`](http://hmmer.org/) from the official websites. It is recommended to work right in `Downloads` directory. Extract both downloaded archives there. Then create two sub-directories in `Downloads`: `cdhit_bin` and `hmmer_bin`.
-    
-    Open `Cygwin Terminal` and navigate to `Downloads` directory. Then go inside `CD-HIT source code directory` and compile the code by typing `make`. After the compilation, notice that the new file called `cd-hit.exe` is generated in the existing directory. Copy this file into `cdhit_bin` folder. Thereafter, go inside `HMMER source code directory` and compile the code by typing `./configure` and then `make`. After the compilation, notice that the binary files `hmmbuild.exe` and `hmmsearch.exe` were generated in `src` directory. Copy both files into `hmmer_bin` folder.
-
-    Now it is time to find which `dll` files are required to run these newly created `CD-HIT` and `HMMER` binaries. To find this, one should run each `exe` file as long as Windows gives errors about missing `dll` files. All the missing `dll` files can be found in `Cygwin` installation directory, e.g., `c:\cygwin64\bin`. The missing `dll` files must be copied into the same folder as the corresponding `exe` files. Once all the errors regarding the missing `dll` files are gone for all three binary `exe` files, the job is completed.
-
-    **NOTE**: One can test the executables in `PowerShell`. Just navigate to the directory where binaries are and type e.g., `./cd-hit`.
-
-    Copy the compiled binaries together with the corresponding `DLLs` to `RAVENdir/software/cd-hit` and `RAVENdir/software/hmmer`.
+  * **III-b-v**. *Deprecated*
 
   * **III-b-vi**. Download the license files for `CD-HIT` and `HMMER` and put them in `RAVENdir/software/cd-hit` and `RAVENdir/software/hmmer` respectively.
 
