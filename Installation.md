@@ -63,6 +63,11 @@ checkInstallation
 * The default [RAVEN solver](#solvers) can be changed any time with: `setRavenSolver('solverName')`, where `'solverName'` can be either `'gurobi'`, `'glpk'`, `'soplex'` or `'cobra'`.
 * `checkInstallation` also tests various programs that are distributed with RAVEN (BLAST+, DIAMOND, HMMER). Correct functioning of these programs generally are required for making models from homology (BLAST+, DIAMOND) or making models from KEGG (HMMER). If the tests of these programs fail, they need to be re-compiled from their corresponding source codes. See the documentation for the corresponding software for more details.
 * If you plan to train HMMs based on a KEGG FTP-dump (which is rarely done, as we already distribute these for you), you should run `checkInstallation(true)` to also test the CD-HIT and MAFFT binaries. If you run MATLAB on Windows, you should have Windows Subsystem for Linux installed.
+* If `checkInstallation` reports **Fail** at `Save MATLAB path`, MATLAB could not write to `pathdef.m` — typically on a shared or managed installation where you have no administrator rights. RAVEN would then have to be added to the path again in every new MATLAB session. To make it persistent without those rights, run:
+```matlab
+addRavenToUserPath
+```
+  This writes a `startup.m` in your [userpath](https://se.mathworks.com/help/matlab/ref/userpath.html), which MATLAB runs automatically at every start, adding RAVEN and its subdirectories to the path. An existing `startup.m` is overwritten by default; to keep its contents and append the RAVEN paths instead, use `addRavenToUserPath('overwrite', false)`.
 
 # Optional software
 ## Solvers
