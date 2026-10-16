@@ -1,3 +1,5 @@
+> This wiki describes RAVEN 2.x. Documentation for RAVEN 3: https://raven-docs.readthedocs.io
+
 # The RAVEN Toolbox 2
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3689519.svg)](https://doi.org/10.5281/zenodo.3689519) [![GitHub release](https://img.shields.io/github/release/SysBioChalmers/RAVEN/all.svg)](https://GitHub.com/SysBioChalmers/RAVEN/releases/) [![Join the chat at https://gitter.im/SysBioChalmers/RAVEN](https://badges.gitter.im/SysBioChalmers/RAVEN.svg)](https://gitter.im/SysBioChalmers/RAVEN?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)

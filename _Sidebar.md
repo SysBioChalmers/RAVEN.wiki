@@ -1,3 +1,5 @@
+> This wiki describes RAVEN 2.x. Documentation for RAVEN 3: https://raven-docs.readthedocs.io
+
 * [Introduction](https://github.com/SysBioChalmers/RAVEN/wiki)
   * [The RAVEN Toolbox 2](https://github.com/SysBioChalmers/RAVEN/wiki#the-raven-toolbox-2)
   * [Contact Us](https://github.com/SysBioChalmers/RAVEN/wiki#contact-us)
